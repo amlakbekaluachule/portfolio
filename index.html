@@ -1018,7 +1018,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     for (var i = 0; i < 90; i++) { var a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 0.32; pts.push([Math.cos(a) * r, Math.sin(a) * r, 0]); }
     for (var j = 0; j < 110; j++) { var t = j / 110 * Math.PI * 4.2, rr = 0.48 + 0.34 * (j / 110); pts.push([Math.cos(t) * rr * 0.92, Math.sin(t) * rr * 0.92, 1]); }
-    var HID = 8, W1, b1, W2, b2, epoch, raf = null, running = true;
+    var HID = 12, W1, b1, W2, b2, epoch, raf = null, running = true;
     function init(){
       function g(){ return (rnd() * 2 - 1) * 0.9; }
       W1 = []; b1 = []; W2 = []; b2 = [g()];
@@ -1052,19 +1052,22 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       var img = ctx.createImageData(W, H), d = img.data;
       for (var py = 0; py < H; py++) {
         for (var px = 0; px < W; px++) {
-          var x = px / W * 2.4 - 1.2, y = py / H * 2.4 - 1.2;
+          var x = px / W * 1.9 - 0.95, y = py / H * 1.9 - 0.95;
           var o = forward(x, y)[1], idx = (py * W + px) * 4;
-          d[idx] = Math.round(255 - o * 140); d[idx + 1] = Math.round(244 - o * 60); d[idx + 2] = 255; d[idx + 3] = 255;
+          var conf = Math.abs(o - 0.5) * 2;
+          if (o > 0.5) { d[idx] = Math.round(255 - conf * 150); d[idx + 1] = Math.round(245 - conf * 92); d[idx + 2] = 255; }
+          else { d[idx] = 255; d[idx + 1] = Math.round(245 - conf * 118); d[idx + 2] = Math.round(255 - conf * 172); }
+          d[idx + 3] = 255;
         }
       }
       ctx.putImageData(img, 0, 0);
       pts.forEach(function(p){
-        var cx = (p[0] / 2.4 + 0.5) * W, cy = (p[1] / 2.4 + 0.5) * H;
+        var cx = (p[0] / 1.9 + 0.5) * W, cy = (p[1] / 1.9 + 0.5) * H;
         ctx.beginPath(); ctx.arc(cx, cy, 3.4, 0, Math.PI * 2);
         ctx.fillStyle = p[2] ? '#0a5cff' : '#ff7a1a'; ctx.fill();
         ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke();
       });
-      stats.textContent = 'epoch ' + epoch + ' · loss ' + loss.toFixed(4) + ' · 2–8–1 MLP, backprop in your browser';
+      stats.textContent = 'epoch ' + epoch + ' · loss ' + loss.toFixed(4) + ' · 2–12–1 MLP, backprop in your browser';
     }
     function loop(){
       if (!running) return;
