@@ -28,32 +28,6 @@ a:hover{text-decoration:underline}
 /* Reading progress */
 #progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:300}
 
-/* ---------- Zipper intro ---------- */
-#zipper{position:fixed;inset:0;z-index:400;display:flex;visibility:hidden}
-#zipper.on{visibility:visible}
-.zip-panel{position:absolute;top:0;bottom:0;width:calc(50% + 26px);background:#f5f5f7;transition:transform 1s cubic-bezier(.7,0,.2,1)}
-.zip-left{left:0;border-right:1px solid #e3e3e8}
-.zip-right{right:0;border-left:1px solid #e3e3e8}
-#zipper.open .zip-left{transform:translateX(-102%)}
-#zipper.open .zip-right{transform:translateX(102%)}
-.zip-tape{position:absolute;top:0;bottom:0;left:50%;width:52px;transform:translateX(-50%);z-index:2}
-.zip-tooth{position:absolute;width:11px;height:7px;border-radius:3px;background:linear-gradient(180deg,#c7c7cc,#aeaeb2);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
-.zip-tooth.l{right:27px;transform-origin:right center}
-.zip-tooth.r{left:27px;transform-origin:left center}
-#zipper.opening .zip-tooth.passed.l{transform:rotate(-38deg) translateX(-7px)}
-#zipper.opening .zip-tooth.passed.r{transform:rotate(38deg) translateX(7px)}
-.zip-tooth{transition:transform .18s ease-out}
-#zipPull{position:absolute;left:50%;top:0;transform:translate(-50%,0);width:44px;height:64px;z-index:3;cursor:grab;touch-action:none}
-#zipPull:active{cursor:grabbing}
-#zipPull .slider{margin:0 auto;width:26px;height:30px;border-radius:7px;background:linear-gradient(180deg,#e8e8ed,#c7c7cc);box-shadow:0 1px 3px rgba(0,0,0,.25),inset 0 1px 0 #fff}
-#zipPull .tab{margin:2px auto 0;width:30px;height:34px;border-radius:9px;background:#1d1d1f;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.3);letter-spacing:.02em}
-.zip-brand{position:absolute;top:12%;left:0;right:0;text-align:center;z-index:1;color:#1d1d1f;pointer-events:none;padding:0 24px}
-.zip-brand .zb-name{font-size:clamp(26px,5vw,40px);font-weight:700;letter-spacing:-.02em}
-.zip-brand .zb-sub{color:#6e6e73;font-size:15px;margin-top:6px}
-.zip-hint{position:absolute;bottom:7%;left:0;right:0;text-align:center;z-index:3;color:#6e6e73;font-size:13.5px;pointer-events:none}
-#zipSkip{position:absolute;bottom:calc(7% - 44px);left:50%;transform:translateX(-50%);z-index:3;background:none;border:1px solid #c7c7cc;border-radius:980px;color:#1d1d1f;font-size:13px;padding:6px 16px;cursor:pointer;font-family:inherit;background:rgba(255,255,255,.7)}
-@media (prefers-reduced-motion: reduce){.zip-panel{transition:none}.zip-tooth{transition:none}}
-
 /* Nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hairline)}
 .nav-inner{max-width:1080px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -84,6 +58,66 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav);backdr
 .pal-item small{color:var(--muted);font-size:12.5px;white-space:nowrap}
 .pal-item.sel{background:var(--bg-alt)}
 .pal-empty{padding:16px 12px;color:var(--muted);font-size:14.5px}
+
+
+/* ---------- Boot sequence ---------- */
+#boot{position:fixed;inset:0;z-index:400;background:#0c0c0e;color:#e8e8ed;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.7;padding:34px 30px;display:none;overflow:hidden}
+#boot.on{display:block}
+#boot .ok{color:#30d158}
+#boot .dim{color:#8e8e93}
+#bootBarWrap{margin-top:18px;width:min(420px,80vw);height:5px;background:#2c2c2e;border-radius:3px;overflow:hidden}
+#bootBar{height:100%;width:0;background:#30d158;transition:width .18s ease}
+#bootSkip{position:absolute;bottom:26px;right:30px;background:none;border:1px solid #48484a;color:#e8e8ed;border-radius:980px;padding:6px 16px;font:inherit;font-size:12.5px;cursor:pointer}
+
+/* ---------- BekaluOS desktop ---------- */
+.os{max-width:1180px;margin:0 auto;padding:76px 24px 30px}
+.os-screen{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#e9eef5 0%,#f7f7f9 55%,#eef3ee 100%);border:1px solid var(--hairline);box-shadow:0 30px 80px rgba(0,0,0,.14);height:660px}
+html[data-theme="dark"] .os-screen{background:linear-gradient(160deg,#101418 0%,#16181d 55%,#12160f 100%)}
+.os-menubar{position:absolute;top:0;left:0;right:0;height:34px;display:flex;align-items:center;gap:18px;padding:0 14px;background:rgba(251,251,253,.72);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.06);font-size:13px;color:#1d1d1f;z-index:60}
+html[data-theme="dark"] .os-menubar{background:rgba(22,22,24,.72);color:#f5f5f7;border-bottom-color:rgba(255,255,255,.08)}
+.os-menubar .os-logo{font-weight:800;letter-spacing:-.01em}
+.os-menubar .os-app{font-weight:600}
+.os-menubar .os-item{opacity:.85}
+.os-menubar .os-clock{margin-left:auto;font-variant-numeric:tabular-nums;opacity:.9}
+@media(max-width:720px){.os-menubar .os-item{display:none}}
+.os-desktop{position:absolute;inset:34px 0 64px 0}
+.os-icon{position:absolute;width:92px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer;font-family:inherit;padding:6px 2px;border-radius:12px}
+.os-icon:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.os-icon .ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18);letter-spacing:-.02em}
+.os-icon .lb{font-size:12px;font-weight:600;color:#1d1d1f;text-shadow:0 1px 6px rgba(255,255,255,.8);text-align:center;line-height:1.25}
+html[data-theme="dark"] .os-icon .lb{color:#f5f5f7;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.os-win{position:absolute;background:var(--surface);border-radius:14px;box-shadow:0 22px 60px rgba(0,0,0,.28);border:1px solid var(--hairline);display:flex;flex-direction:column;overflow:hidden;min-width:300px;min-height:200px}
+.os-win.focused{box-shadow:0 30px 80px rgba(0,0,0,.38)}
+.os-titlebar{height:38px;flex:0 0 38px;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--bg-alt);border-bottom:1px solid var(--hairline);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.os-titlebar:active{cursor:grabbing}
+.os-titlebar .tt{font-size:13.5px;font-weight:600;color:var(--text);margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl{width:12px;height:12px;border-radius:50%;border:none;cursor:pointer;flex:0 0 12px;padding:0}
+.tl.close{background:#ff5f57}.tl.min{background:#febc2e}.tl.max{background:#28c840}
+.os-body{flex:1;overflow:auto;padding:20px 22px;font-size:14.5px;color:var(--muted);line-height:1.6}
+.os-body h4{color:var(--text);font-size:21px;letter-spacing:-.02em;margin-bottom:8px}
+.os-body .os-metrics{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;padding-top:12px;border-top:1px solid var(--hairline)}
+.os-body .os-metrics b{display:block;color:var(--text);font-size:17px}
+.os-body .os-metrics span{font-size:11.5px}
+.os-body a{font-weight:500}
+.os-body iframe{width:100%;height:100%;border:none}
+.os-body.flush{padding:0;display:flex}
+.os-resize{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;touch-action:none}
+.os-dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 10px;border-radius:20px;background:rgba(251,251,253,.66);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid rgba(0,0,0,.08);z-index:60}
+html[data-theme="dark"] .os-dock{background:rgba(30,30,32,.66);border-color:rgba(255,255,255,.1)}
+.os-dock button{width:46px;height:46px;border-radius:12px;border:none;cursor:pointer;color:#fff;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;position:relative;transition:transform .15s;letter-spacing:-.02em}
+.os-dock button:hover{transform:translateY(-6px) scale(1.08)}
+.os-dock button .dot{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--text);opacity:0}
+.os-dock button.running .dot{opacity:.75}
+.os-term{background:#1d1d1f;color:#f5f5f7;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;height:100%;display:flex;flex-direction:column;padding:14px 16px}
+.os-term .out{flex:1;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
+.os-term .row{display:flex;gap:8px}
+.os-term .pr{color:#30d158;font-weight:700}
+.os-term input{flex:1;background:transparent;border:none;outline:none;color:inherit;font:inherit;caret-color:#30d158}
+#nnCanvas{width:100%;height:auto;display:block;background:#fff;border-radius:10px;border:1px solid var(--hairline)}
+.os-nn-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.os-nn-controls button{border:1px solid var(--hairline);background:var(--surface);color:var(--text);border-radius:980px;padding:6px 14px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
+.os-nn-controls span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:720px){.os-screen{height:600px}.os-icon{width:78px}.os-icon .ic{width:44px;height:44px;font-size:20px}}
 
 /* Hero */
 .hero{padding:148px 0 72px;text-align:center}
@@ -192,7 +226,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
 <div id="progress"></div>
 
 <!-- Zipper intro: built by JS so no-JS visitors are never blocked -->
-<div id="zipper" aria-hidden="true"></div>
+<div id="boot" aria-hidden="true"></div>
 
 <nav>
   <div class="nav-inner">
@@ -218,11 +252,24 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
   </div>
 </div>
 
-<header class="hero wrap" id="top">
+<section class="os" id="top" aria-label="BekaluOS — an interactive desktop of projects">
+  <div class="os-screen" id="osScreen">
+    <div class="os-menubar">
+      <span class="os-logo">● BekaluOS</span>
+      <span class="os-app" id="osActiveApp">Finder</span>
+      <span class="os-item">File</span><span class="os-item">Edit</span><span class="os-item">Window</span><span class="os-item">Help</span>
+      <span class="os-clock" id="osClock"></span>
+    </div>
+    <div class="os-desktop" id="osDesktop"></div>
+    <div class="os-dock" id="osDock"></div>
+  </div>
+</section>
+
+<header class="hero wrap" style="padding-top:56px">
   <p class="eyebrow">Columbia University · New York</p>
   <h1>Systems, markets,<br>and mathematics.</h1>
   <p class="hero-sub">Amlakbekalu Achule — Computer Science &amp; Applied Mathematics, Class of 2028. C.P. Davis Scholar.</p>
-  <p class="hero-desc">I build the hard parts from scratch: a supply-chain stress test from 1,152 SEC filings, an autodiff engine with second-order derivatives and a Transformer, Raft consensus with membership changes, and a persistent-homology engine — each with hundreds of tests, a live demo, and numbers I can defend.</p>
+  <p class="hero-desc">The desktop above is real: drag the windows, resize them, open the terminal, train the neural net. It is the interface to eight systems I built from scratch — a supply-chain stress test from 1,152 SEC filings, an autodiff engine with a Transformer, Raft consensus with membership changes, and a persistent-homology engine — each with hundreds of tests and numbers I can defend.</p>
   <div class="hero-cta">
     <a class="btn btn-primary" href="#work">See the work</a>
     <a class="btn btn-ghost" href="https://github.com/amlakbekaluachule" target="_blank" rel="noopener">GitHub</a>
@@ -529,100 +576,6 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
   "use strict";
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------------- Zipper intro ---------------- */
-  (function(){
-    var host = document.getElementById('zipper');
-    var seen = false;
-    try { seen = !!sessionStorage.getItem('bekalu-unzipped'); } catch(e) {}
-    if (seen || reduced) { host.style.display = 'none'; return; }
-
-    host.innerHTML =
-      '<div class="zip-panel zip-left"></div><div class="zip-panel zip-right"></div>' +
-      '<div class="zip-brand"><div class="zb-name">Amlakbekalu Achule</div>' +
-      '<div class="zb-sub">Computer Science &amp; Applied Mathematics · Columbia University</div></div>' +
-      '<div class="zip-tape" id="zipTape"></div>' +
-      '<div id="zipPull" role="button" aria-label="Unzip to enter the site"><div class="slider"></div><div class="tab">AA</div></div>' +
-      '<div class="zip-hint">Pull the zipper — or wait a moment</div>' +
-      '<button id="zipSkip" type="button">Skip intro</button>';
-    host.classList.add('on');
-    document.body.style.overflow = 'hidden';
-
-    var tape = document.getElementById('zipTape');
-    var pull = document.getElementById('zipPull');
-    var teeth = [];
-    function buildTeeth(){
-      tape.innerHTML = ''; teeth = [];
-      var step = 16, n = Math.ceil(window.innerHeight / step);
-      for (var i = 0; i < n; i++) {
-        ['l','r'].forEach(function(side){
-          var t = document.createElement('div');
-          t.className = 'zip-tooth ' + side;
-          t.style.top = (i * step + (side === 'r' ? step/2 : 0)) + 'px';
-          tape.appendChild(t); teeth.push({el: t, y: i * step + (side === 'r' ? step/2 : 0)});
-        });
-      }
-    }
-    buildTeeth();
-    window.addEventListener('resize', buildTeeth);
-
-    var H = window.innerHeight, progress = 0, done = false, animId = null;
-    function render(){
-      pull.style.top = (progress * (H - 90)) + 'px';
-      teeth.forEach(function(t){ t.el.classList.toggle('passed', t.y < progress * H - 6); });
-    }
-    function finish(){
-      if (done) return; done = true;
-      if (animId) cancelAnimationFrame(animId);
-      host.classList.add('opening');
-      // Run the pull the rest of the way, then part the panels.
-      var start = null, from = progress;
-      function stepFn(ts){
-        if (!start) start = ts;
-        var k = Math.min(1, (ts - start) / 450);
-        progress = from + (1 - from) * k; render();
-        if (k < 1) { animId = requestAnimationFrame(stepFn); return; }
-        host.classList.add('open');
-        pull.style.transition = 'opacity .4s'; pull.style.opacity = '0';
-        try { sessionStorage.setItem('bekalu-unzipped', '1'); } catch(e) {}
-        setTimeout(function(){
-          host.style.display = 'none';
-          document.body.style.overflow = '';
-        }, 1050);
-      }
-      animId = requestAnimationFrame(stepFn);
-    }
-    function auto(){
-      var start = null;
-      function stepFn(ts){
-        if (done) return;
-        if (!start) start = ts;
-        var k = Math.min(1, (ts - start) / 2100);
-        progress = k * k * (3 - 2 * k); // smoothstep
-        render();
-        if (k < 1) animId = requestAnimationFrame(stepFn); else finish();
-      }
-      animId = requestAnimationFrame(stepFn);
-    }
-    // Drag the pull yourself.
-    var dragging = false;
-    function onMove(e){
-      if (!dragging || done) return;
-      var y = (e.touches ? e.touches[0].clientY : e.clientY);
-      progress = Math.max(0, Math.min(1, y / H));
-      render();
-      if (progress > 0.82) finish();
-    }
-    pull.addEventListener('mousedown', function(){ dragging = true; if (animId) cancelAnimationFrame(animId); });
-    pull.addEventListener('touchstart', function(){ dragging = true; if (animId) cancelAnimationFrame(animId); }, {passive:true});
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('touchmove', onMove, {passive:true});
-    window.addEventListener('mouseup', function(){ if (dragging && !done) { dragging = false; auto(); } });
-    window.addEventListener('touchend', function(){ if (dragging && !done) { dragging = false; auto(); } });
-    document.getElementById('zipSkip').addEventListener('click', finish);
-    pull.addEventListener('click', function(){ if (!done) finish(); });
-    setTimeout(auto, 650);
-  })();
-
   /* ---------------- Theme ---------------- */
   var root = document.documentElement, themeBtn = document.getElementById('themeToggle');
   function applyTheme(t){ root.setAttribute('data-theme', t); themeBtn.textContent = (t === 'dark' ? 'Light' : 'Dark'); try{ localStorage.setItem('portfolio-theme', t); }catch(e){} }
@@ -807,5 +760,328 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     .catch(function(){ /* offline or rate-limited: leave the counts blank */ });
 })();
 </script>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= Boot sequence ================= */
+  var BOOT_LINES = [
+    ['BekaluOS 2.0 — kernel 28.0.0-columbia', 'dim'],
+    ['Mounting /dev/curiosity ............ <span class="ok">OK</span>', ''],
+    ['Loading autodiff engine ............ <span class="ok">OK</span>', ''],
+    ['Starting consensus cluster ......... <span class="ok">OK</span> (5 nodes, term 1)', ''],
+    ['Electing leader .................... node-3 <span class="ok">OK</span>', ''],
+    ['Indexing 1,152 SEC filings ......... <span class="ok">OK</span>', ''],
+    ['Verifying 1,000+ tests ............. <span class="ok">OK</span>', ''],
+    ['Calibrating Monte Carlo ............ <span class="ok">OK</span>', ''],
+    ['Starting window server ............. <span class="ok">OK</span>', '']
+  ];
+  (function boot(){
+    var host = document.getElementById('boot');
+    var seen = false;
+    try { seen = !!sessionStorage.getItem('bekaluos-booted'); } catch(e) {}
+    if (seen || reduced) { host.style.display = 'none'; return; }
+    host.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    host.innerHTML = '<div id="bootLog"></div><div id="bootBarWrap"><div id="bootBar"></div></div><button id="bootSkip" type="button">Skip boot</button>';
+    var log = document.getElementById('bootLog'), bar = document.getElementById('bootBar');
+    var i = 0, timer = null;
+    function finish(){
+      if (timer) clearInterval(timer);
+      try { sessionStorage.setItem('bekaluos-booted', '1'); } catch(e) {}
+      host.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+    document.getElementById('bootSkip').addEventListener('click', finish);
+    timer = setInterval(function(){
+      if (i < BOOT_LINES.length) {
+        var div = document.createElement('div');
+        if (BOOT_LINES[i][1]) div.className = BOOT_LINES[i][1];
+        div.innerHTML = BOOT_LINES[i][0];
+        log.appendChild(div);
+        i++;
+        bar.style.width = (i / BOOT_LINES.length * 100) + '%';
+      } else { setTimeout(finish, 320); clearInterval(timer); }
+    }, 150);
+  })();
+
+  /* ================= BekaluOS window manager ================= */
+  var APPS = {
+    about: { name: 'About Me', icon: 'A', color: '#1d1d1f', w: 480, h: 400 },
+    shockwave: { name: 'Shockwave', icon: 'Sw', color: '#0a84ff', w: 520, h: 430 },
+    tensorforge: { name: 'TensorForge', icon: 'Tf', color: '#bf5af2', w: 520, h: 430 },
+    raftlab: { name: 'RaftLab', icon: 'Rf', color: '#30b0c7', w: 520, h: 430 },
+    homologylab: { name: 'HomologyLab', icon: 'Hl', color: '#ac8e68', w: 520, h: 430 },
+    safepay: { name: 'SafePay', icon: 'Sp', color: '#30d158', w: 520, h: 430 },
+    intellicode: { name: 'Intellicode Hub', icon: 'Ic', color: '#5e5ce6', w: 520, h: 430 },
+    scholarbot: { name: 'ScholarBot', icon: 'Sb', color: '#ff9f0a', w: 520, h: 430 },
+    meetsync: { name: 'MeetSync', icon: 'Ms', color: '#ff6482', w: 520, h: 430 },
+    playground: { name: 'NN Playground', icon: 'ƒx', color: '#64d2ff', w: 560, h: 500 },
+    terminal: { name: 'Terminal', icon: '>_', color: '#3a3a3c', w: 560, h: 400 },
+    demo: { name: 'Live Demo', icon: '▶', color: '#0a84ff', w: 700, h: 500 }
+  };
+  var INFO = {
+    about: { tag: 'Amlakbekalu “Bekalu” Achule', body: 'Columbia University, B.S. Computer Science + Minor in Applied Mathematics, Class of 2028. C.P. Davis Scholar and Summer@SEAS Research Fellow. I build hard systems from scratch and prove them with tests. Open to SWE, quant, and finance internships — Spring & Summer 2027, anywhere in the USA.', metrics: [['2028','Columbia class'],['8','systems built'],['1,000+','tests written']], demo: null, code: 'https://github.com/amlakbekaluachule' },
+    shockwave: { tag: 'Quantitative Research', body: 'Supply-chain stress test from 1,152 SEC filings. Unmasks anonymized “Customer A” disclosures, propagates shocks through the supplier graph round by round, scores the vulnerability of 69 firms, and prices tail risk with correlated Monte Carlo (VaR / expected shortfall). Backtested — with the misses published, not hidden.', metrics: [['$3.03B','revenue at risk'],['69','firms scored'],['59','tests']], demo: 'https://amlakbekaluachule.github.io/shockwave/', code: 'https://github.com/amlakbekaluachule/shockwave' },
+    tensorforge: { tag: 'Machine Learning', body: 'Reverse-mode autodiff and a neural-network library from scratch in NumPy: second-order derivatives (Hessians, HVPs), LayerNorm / BatchNorm / attention, AdamW, and a Transformer. The character LM trained with it reaches perplexity 10.5 from a uniform 57. Try the live version in the NN Playground app.', metrics: [['97.8%','MNIST accuracy'],['10.5','LM perplexity'],['72','tests']], demo: 'https://amlakbekaluachule.github.io/tensorforge/', code: 'https://github.com/amlakbekaluachule/tensorforge' },
+    raftlab: { tag: 'Distributed Systems', body: 'Raft consensus taken past the paper: joint-consensus membership changes, chunked snapshot transfer, PreVote + CheckQuorum, linearizable reads — under a deterministic fault-injection simulator. The 150-seed chaos suite holds all safety invariants, and catches three deliberately broken mutant Rafts.', metrics: [['150','chaos seeds'],['0','invariant violations'],['330','tests']], demo: 'https://amlakbekaluachule.github.io/raftlab/', code: 'https://github.com/amlakbekaluachule/raftlab' },
+    homologylab: { tag: 'Applied Mathematics', body: 'Persistent homology from scratch: Vietoris–Rips and alpha complexes, cubical persistence for images, GF(2) reduction, persistence landscapes and images, exact bottleneck and Wasserstein distances, and the Mapper algorithm. Validated against the known topology of tori, spheres, and noisy annuli.', metrics: [['[1, 2, 1]','torus Betti numbers'],['316','tests'],['4','complex types']], demo: 'https://amlakbekaluachule.github.io/homologylab/', code: 'https://github.com/amlakbekaluachule/homologylab' },
+    safepay: { tag: 'Finance · ML Systems', body: 'Fraud detection as a system: streaming scoring with per-card velocity features, PSI/KS drift monitoring, a model registry whose promotion gate blocks regressing challengers, shadow scoring, and an analyst case queue with a rule sandbox that replays history before activation.', metrics: [['0.704','PR-AUC, 284,807 txns'],['0.79 / 0.76','precision / recall'],['96','tests']], demo: 'https://amlakbekaluachule.github.io/SafePay/', code: 'https://github.com/amlakbekaluachule/SafePay' },
+    intellicode: { tag: 'Developer Tools', body: 'A code platform with a faithful VS Code-replica interface — explorer, tabs, palette, terminal — on React / Node / PostgreSQL with real JWT auth, plus a from-scratch RGA sequence CRDT whose convergence is proven by randomized multi-replica tests.', metrics: [['CRDT','convergent editing'],['JWT','+ Google OAuth'],['41/41','demo checks']], demo: 'https://amlakbekaluachule.github.io/intellicode__hub/', code: 'https://github.com/amlakbekaluachule/intellicode__hub' },
+    scholarbot: { tag: 'EdTech · AI', body: 'A tutoring platform whose learning engine is real: SM-2 spaced repetition, Bayesian Knowledge Tracing over a prerequisite graph (property-tested to never unlock a concept early), and document-grounded answers that quote their sources — or abstain.', metrics: [['BKT','knowledge tracing'],['74','engine tests'],['47/47','demo checks']], demo: 'https://amlakbekaluachule.github.io/scholarbot/', code: 'https://github.com/amlakbekaluachule/scholarbot' },
+    meetsync: { tag: 'Real-Time Systems', body: 'Meetings with an SFU forwarding layer: a from-scratch GCC bandwidth estimator drives simulcast layer switching; live transcription carries speaker labels and latency stats; action items are extracted deterministically; scheduling stays correct across DST transitions.', metrics: [['GCC','bandwidth estimation'],['55','tests + 28 smoke'],['DST-safe','scheduling']], demo: 'https://amlakbekaluachule.github.io/MeetSync/', code: 'https://github.com/amlakbekaluachule/MeetSync' }
+  };
+
+  var screen = document.getElementById('osScreen'),
+      desktop = document.getElementById('osDesktop'),
+      dock = document.getElementById('osDock'),
+      activeAppLabel = document.getElementById('osActiveApp');
+  if (!screen) return;
+  var zTop = 10, openWins = {}, cascade = 0;
+
+  // Clock
+  var clock = document.getElementById('osClock');
+  function tickClock(){
+    var d = new Date();
+    clock.textContent = d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'}) + '  ' +
+      d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'});
+  }
+  tickClock(); setInterval(tickClock, 10000);
+
+  // Desktop icons (right column, two rows of projects on the left)
+  var ICON_POS = {
+    about: [18, 14], shockwave: [18, 118], tensorforge: [18, 222], raftlab: [18, 326],
+    homologylab: [118, 14], safepay: [118, 118], intellicode: [118, 222], scholarbot: [118, 326],
+    meetsync: [218, 14], playground: [218, 118], terminal: [218, 222]
+  };
+  Object.keys(ICON_POS).forEach(function(id){
+    var app = APPS[id];
+    var b = document.createElement('button');
+    b.className = 'os-icon';
+    b.style.left = ICON_POS[id][0] + 'px';
+    b.style.top = ICON_POS[id][1] + 'px';
+    b.innerHTML = '<span class="ic" style="background:' + app.color + '">' + app.icon + '</span><span class="lb">' + app.name + '</span>';
+    b.addEventListener('click', function(){ openApp(id); });
+    desktop.appendChild(b);
+  });
+  // Dock
+  ['about','shockwave','tensorforge','raftlab','homologylab','safepay','intellicode','scholarbot','meetsync','playground','terminal'].forEach(function(id){
+    var app = APPS[id];
+    var b = document.createElement('button');
+    b.id = 'dock-' + id;
+    b.title = app.name;
+    b.style.background = app.color;
+    b.innerHTML = app.icon + '<span class="dot"></span>';
+    b.addEventListener('click', function(){ openApp(id); });
+    dock.appendChild(b);
+  });
+
+  function setRunning(id, on){
+    var d = document.getElementById('dock-' + id);
+    if (d) d.classList.toggle('running', on);
+  }
+  function focusWin(id){
+    Object.keys(openWins).forEach(function(k){ openWins[k].el.classList.toggle('focused', k === id); });
+    var w = openWins[id];
+    if (w) { w.el.style.zIndex = ++zTop; activeAppLabel.textContent = (APPS[id] || APPS.demo).name; }
+  }
+  function closeWin(id){
+    var w = openWins[id];
+    if (!w) return;
+    w.el.remove(); delete openWins[id]; setRunning(id, false);
+    var rest = Object.keys(openWins);
+    if (rest.length) focusWin(rest[rest.length - 1]); else activeAppLabel.textContent = 'Finder';
+    if (id === 'playground' && window.__nnStop) window.__nnStop();
+  }
+  function projectBody(id){
+    var info = INFO[id];
+    var metrics = info.metrics.map(function(m){ return '<div><b>' + m[0] + '</b><span>' + m[1] + '</span></div>'; }).join('');
+    var demoBtn = info.demo ? ' · <a href="#" data-demo="' + info.demo + '">Open the live demo inside a window</a>' : '';
+    return '<p style="font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase">' + info.tag + '</p>' +
+      '<h4>' + APPS[id].name + '</h4><p>' + info.body + '</p>' +
+      '<div class="os-metrics">' + metrics + '</div>' +
+      '<p><a href="' + info.code + '" target="_blank" rel="noopener">Source code</a>' +
+      (info.demo ? ' · <a href="' + info.demo + '" target="_blank" rel="noopener">Live demo</a>' : '') + demoBtn + '</p>';
+  }
+  function openApp(id, demoUrl){
+    if (openWins[id] && !demoUrl) { focusWin(id); openWins[id].el.style.display = 'flex'; return; }
+    var app = demoUrl ? APPS.demo : APPS[id];
+    var baseName = demoUrl ? (APPS[id.replace('demo-', '')] || APPS.demo).name : app.name;
+    var win = document.createElement('div');
+    win.className = 'os-win';
+    var deskW = desktop.clientWidth, deskH = desktop.clientHeight;
+    var w = Math.min(app.w, deskW - 24), h = Math.min(app.h, deskH - 16);
+    var x = Math.max(8, Math.min(deskW - w - 8, 240 + (cascade % 5) * 34));
+    var y = Math.max(4, Math.min(deskH - h - 4, 26 + (cascade % 5) * 30));
+    cascade++;
+    win.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;z-index:' + (++zTop);
+    var title = demoUrl ? APPS.demo.name + ' — ' + baseName : app.name;
+    win.innerHTML = '<div class="os-titlebar"><button class="tl close" aria-label="Close"></button><button class="tl min" aria-label="Minimize"></button><button class="tl max" aria-label="Maximize"></button><span class="tt">' + title + '</span></div>' +
+      '<div class="os-body"></div><div class="os-resize"></div>';
+    var body = win.querySelector('.os-body');
+    if (demoUrl) {
+      body.classList.add('flush');
+      body.innerHTML = '<iframe src="' + demoUrl + '" title="Live demo" loading="lazy"></iframe>';
+    } else if (id === 'terminal') {
+      body.classList.add('flush');
+      body.innerHTML = '<div class="os-term"><div class="out"></div><div class="row"><span class="pr">➜ ~</span><input type="text" autocomplete="off" spellcheck="false" aria-label="OS terminal input"></div></div>';
+      wireTerminal(body);
+    } else if (id === 'playground') {
+      body.innerHTML = '<h4>A neural network, learning live</h4><p>This is a real 2–8–1 MLP with backpropagation, written in vanilla JS — the same math TensorForge implements in NumPy. It is learning to separate the spiral from the ring. Nothing is pre-rendered; every frame is computed in your browser.</p><canvas id="nnCanvas" width="480" height="300"></canvas><div class="os-nn-controls"><button id="nnRestart" type="button">Restart training</button><span id="nnStats">epoch 0 · loss —</span></div>';
+      startNN(body);
+    } else {
+      body.innerHTML = projectBody(id);
+      var link = body.querySelector('[data-demo]');
+      if (link) link.addEventListener('click', function(e){ e.preventDefault(); openApp('demo-' + id, INFO[id].demo); });
+    }
+    desktop.appendChild(win);
+    var key = demoUrl ? 'demo-' + id : id;
+    openWins[key] = { el: win, prev: null };
+    setRunning(id, true);
+    // Window controls
+    win.querySelector('.close').addEventListener('click', function(){ closeWin(key); });
+    win.querySelector('.min').addEventListener('click', function(){ win.style.display = 'none'; });
+    win.querySelector('.max').addEventListener('click', function(){
+      var rec = openWins[key];
+      if (rec.prev) { win.style.cssText = rec.prev; rec.prev = null; }
+      else { rec.prev = win.style.cssText; win.style.cssText = 'left:6px;top:6px;width:' + (deskW - 12) + 'px;height:' + (deskH - 12) + 'px;z-index:' + (++zTop); }
+    });
+    win.addEventListener('mousedown', function(){ focusWin(key); });
+    // Drag
+    var bar = win.querySelector('.os-titlebar');
+    bar.addEventListener('pointerdown', function(e){
+      if (e.target.classList.contains('tl')) return;
+      var sx = e.clientX - win.offsetLeft, sy = e.clientY - win.offsetTop;
+      function mv(ev){ win.style.left = Math.max(-win.clientWidth + 90, Math.min(deskW - 60, ev.clientX - sx)) + 'px'; win.style.top = Math.max(0, Math.min(deskH - 40, ev.clientY - sy)) + 'px'; }
+      function up(){ window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); }
+      window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+    });
+    // Resize
+    win.querySelector('.os-resize').addEventListener('pointerdown', function(e){
+      e.preventDefault();
+      var sw = win.clientWidth, sh = win.clientHeight, sx = e.clientX, sy = e.clientY;
+      function mv(ev){ win.style.width = Math.max(300, sw + ev.clientX - sx) + 'px'; win.style.height = Math.max(200, sh + ev.clientY - sy) + 'px'; }
+      function up(){ window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); }
+      window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+    });
+    focusWin(key);
+  }
+
+  /* -------- Terminal app (shares the page terminal's knowledge) -------- */
+  var REPLIES = {
+    help: 'Commands: projects · <project name> · skills · contact · github · open <app> · clear',
+    projects: 'shockwave · tensorforge · raftlab · homologylab · safepay · intellicode · scholarbot · meetsync · playground',
+    skills: 'Python · TypeScript · C · Java · SQL · Julia — autodiff, consensus, persistent homology, Monte Carlo, DCF.',
+    contact: 'linkedin.com/in/amlakbekaluachule · github.com/amlakbekaluachule · SWE / quant / finance internships, Spring & Summer 2027, USA.',
+    whoami: 'Amlakbekalu “Bekalu” Achule — Columbia CS + Applied Math ’28, C.P. Davis Scholar.',
+    shockwave: 'Apple −20% → −$3.03B supplier revenue. Contagion, vulnerability scores, correlated Monte Carlo. 59 tests.',
+    tensorforge: 'Autodiff from scratch: Hessians, attention, Transformer LM perplexity 10.5, MNIST 97.8%. 72 tests.',
+    raftlab: 'Raft past the paper: joint consensus, snapshots, PreVote, linearizable reads. 150 seeds, 0 violations. 330 tests.',
+    homologylab: 'Persistent homology: Rips + alpha + cubical, Mapper, Wasserstein. Torus Betti [1, 2, 1]. 316 tests.',
+    safepay: 'Fraud as a system: streaming velocity features, drift monitoring, promotion-gated model registry. PR-AUC 0.704.',
+    intellicode: 'VS Code-replica platform + from-scratch RGA CRDT for convergent collaborative editing.',
+    scholarbot: 'SM-2 + Bayesian Knowledge Tracing + grounded answers that cite or abstain. 74 tests.',
+    meetsync: 'SFU with GCC bandwidth estimation, transcription, action items, DST-safe scheduling. 55 tests.'
+  };
+  function wireTerminal(body){
+    var out = body.querySelector('.out'), input = body.querySelector('input');
+    function print(t){ var d = document.createElement('div'); d.textContent = t; out.appendChild(d); out.scrollTop = out.scrollHeight; }
+    print('BekaluOS terminal — type "help". Try "open raftlab".');
+    input.addEventListener('keydown', function(e){
+      if (e.key !== 'Enter') return;
+      var raw = input.value; input.value = '';
+      print('➜ ~ ' + raw);
+      var cmd = raw.trim().toLowerCase();
+      if (cmd === 'clear') { out.innerHTML = ''; return; }
+      if (cmd === 'github') { window.open('https://github.com/amlakbekaluachule', '_blank', 'noopener'); print('Opening GitHub…'); return; }
+      if (cmd.indexOf('open ') === 0) {
+        var target = cmd.slice(5).replace(/\s+/g, '');
+        var match = Object.keys(APPS).filter(function(k){ return k === target; })[0];
+        if (match) { openApp(match); print('Opening ' + APPS[match].name + '…'); } else print('No such app: ' + target);
+        return;
+      }
+      print(REPLIES[cmd] || ('Unknown command: ' + cmd + ' — type help.'));
+    });
+    setTimeout(function(){ input.focus(); }, 60);
+  }
+
+  /* -------- NN Playground: a real MLP learning a spiral, live -------- */
+  function startNN(body){
+    var canvas = body.querySelector('#nnCanvas'), stats = body.querySelector('#nnStats');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    // Data: inner disk (class 0) vs spiral ring (class 1), deterministic.
+    var pts = [], seed = 7;
+    function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < 90; i++) { var a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 0.32; pts.push([Math.cos(a) * r, Math.sin(a) * r, 0]); }
+    for (var j = 0; j < 110; j++) { var t = j / 110 * Math.PI * 4.2, rr = 0.48 + 0.34 * (j / 110); pts.push([Math.cos(t) * rr * 0.92, Math.sin(t) * rr * 0.92, 1]); }
+    var HID = 8, W1, b1, W2, b2, epoch, raf = null, running = true;
+    function init(){
+      function g(){ return (rnd() * 2 - 1) * 0.9; }
+      W1 = []; b1 = []; W2 = []; b2 = [g()];
+      for (var h = 0; h < HID; h++) { W1.push([g(), g()]); b1.push(0); W2.push(g()); }
+      epoch = 0;
+    }
+    function tanh(x){ return Math.tanh(x); }
+    function forward(x, y){
+      var hs = [], i;
+      for (i = 0; i < HID; i++) hs.push(tanh(W1[i][0] * x + W1[i][1] * y + b1[i]));
+      var o = b2[0]; for (i = 0; i < HID; i++) o += W2[i] * hs[i];
+      return [hs, 1 / (1 + Math.exp(-o))];
+    }
+    function trainEpoch(){
+      var lr = 0.35, loss = 0;
+      for (var n = 0; n < pts.length; n++) {
+        var p = pts[n], f = forward(p[0], p[1]), hs = f[0], out = f[1];
+        var d = out - p[2]; loss += d * d;
+        var gW2 = [], gh = [], i;
+        for (i = 0; i < HID; i++) { gW2.push(d * hs[i]); gh.push(d * W2[i] * (1 - hs[i] * hs[i])); }
+        for (i = 0; i < HID; i++) {
+          W2[i] -= lr * gW2[i];
+          W1[i][0] -= lr * gh[i] * p[0]; W1[i][1] -= lr * gh[i] * p[1]; b1[i] -= lr * gh[i];
+        }
+        b2[0] -= lr * d;
+      }
+      epoch++;
+      return loss / pts.length;
+    }
+    function draw(loss){
+      var img = ctx.createImageData(W, H), d = img.data;
+      for (var py = 0; py < H; py++) {
+        for (var px = 0; px < W; px++) {
+          var x = px / W * 2.4 - 1.2, y = py / H * 2.4 - 1.2;
+          var o = forward(x, y)[1], idx = (py * W + px) * 4;
+          d[idx] = Math.round(255 - o * 140); d[idx + 1] = Math.round(244 - o * 60); d[idx + 2] = 255; d[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      pts.forEach(function(p){
+        var cx = (p[0] / 2.4 + 0.5) * W, cy = (p[1] / 2.4 + 0.5) * H;
+        ctx.beginPath(); ctx.arc(cx, cy, 3.4, 0, Math.PI * 2);
+        ctx.fillStyle = p[2] ? '#0a5cff' : '#ff7a1a'; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke();
+      });
+      stats.textContent = 'epoch ' + epoch + ' · loss ' + loss.toFixed(4) + ' · 2–8–1 MLP, backprop in your browser';
+    }
+    function loop(){
+      if (!running) return;
+      var loss = 0;
+      for (var k = 0; k < 3; k++) loss = trainEpoch();
+      draw(loss);
+      raf = requestAnimationFrame(loop);
+    }
+    init(); loop();
+    body.querySelector('#nnRestart').addEventListener('click', function(){ seed = 7 + Math.floor(Math.random() * 1000); init(); });
+    window.__nnStop = function(){ running = false; if (raf) cancelAnimationFrame(raf); };
+  }
+
+  // Welcome window on first view.
+  setTimeout(function(){ openApp('about'); }, reduced ? 0 : 400);
+})();
+</script>
+
 </body>
 </html>
