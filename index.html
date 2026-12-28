@@ -1033,20 +1033,27 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       return [hs, 1 / (1 + Math.exp(-o))];
     }
     function trainEpoch(){
-      var lr = 0.35, loss = 0;
-      for (var n = 0; n < pts.length; n++) {
+      var lr = 0.6, loss = 0, i, n;
+      var gW1 = [], gb1 = [], gW2 = [], gb2 = 0;
+      for (i = 0; i < HID; i++) { gW1.push([0, 0]); gb1.push(0); gW2.push(0); }
+      for (n = 0; n < pts.length; n++) {
         var p = pts[n], f = forward(p[0], p[1]), hs = f[0], out = f[1];
-        var d = out - p[2]; loss += d * d;
-        var gW2 = [], gh = [], i;
-        for (i = 0; i < HID; i++) { gW2.push(d * hs[i]); gh.push(d * W2[i] * (1 - hs[i] * hs[i])); }
+        var d = (out - p[2]) * out * (1 - out); loss += (out - p[2]) * (out - p[2]);
         for (i = 0; i < HID; i++) {
-          W2[i] -= lr * gW2[i];
-          W1[i][0] -= lr * gh[i] * p[0]; W1[i][1] -= lr * gh[i] * p[1]; b1[i] -= lr * gh[i];
+          gW2[i] += d * hs[i];
+          var gh = d * W2[i] * (1 - hs[i] * hs[i]);
+          gW1[i][0] += gh * p[0]; gW1[i][1] += gh * p[1]; gb1[i] += gh;
         }
-        b2[0] -= lr * d;
+        gb2 += d;
       }
+      var N = pts.length;
+      for (i = 0; i < HID; i++) {
+        W2[i] -= lr * gW2[i] / N;
+        W1[i][0] -= lr * gW1[i][0] / N; W1[i][1] -= lr * gW1[i][1] / N; b1[i] -= lr * gb1[i] / N;
+      }
+      b2[0] -= lr * gb2 / N;
       epoch++;
-      return loss / pts.length;
+      return loss / N;
     }
     function draw(loss){
       var img = ctx.createImageData(W, H), d = img.data;
