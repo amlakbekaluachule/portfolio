@@ -754,7 +754,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       repos.forEach(function(repo){ byName[repo.name] = repo.stargazers_count; });
       document.querySelectorAll('.card-star').forEach(function(el){
         var n = byName[el.getAttribute('data-repo')];
-        if (typeof n === 'number') el.textContent = '★ ' + n + (n === 1 ? ' star' : ' stars');
+        if (typeof n === 'number' && n > 0) el.textContent = '★ ' + n + (n === 1 ? ' star' : ' stars');
       });
     })
     .catch(function(){ /* offline or rate-limited: leave the counts blank */ });
