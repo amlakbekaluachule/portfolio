@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amlakbekalu Achule — Computer Science &amp; Applied Mathematics, Columbia</title>
-<meta name="description" content="Amlakbekalu Achule — Columbia CS + Applied Math '28, C.P. Davis Scholar. Quantitative research, distributed systems, and machine learning built from scratch: SEC-filing stress tests, autodiff, Raft consensus, persistent homology.">
+<meta name="description" content="Amlakbekalu Achule — Columbia CS + Applied Math '28, C.P. Davis Scholar. Quantitative research, distributed systems, and machine learning built from scratch: SEC-filing stress tests, second-order autodiff, Raft consensus with joint membership changes, persistent homology.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d1d1f'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23fff' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#fff; --bg-alt:#f5f5f7; --surface:#fff; --text:#1d1d1f; --muted:#6e6e73;
   --hairline:#d2d2d7; --accent:#0066cc; --accent-hover:#004499; --nav:rgba(251,251,253,.82);
   --shadow:0 4px 24px rgba(0,0,0,.06); --shadow-hover:0 12px 40px rgba(0,0,0,.12);
+  --term-bg:#1d1d1f; --term-text:#f5f5f7;
 }
 html[data-theme="dark"]{
   --bg:#000; --bg-alt:#161617; --surface:#1d1d1f; --text:#f5f5f7; --muted:#a1a1a6;
@@ -24,6 +25,35 @@ a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
+/* Reading progress */
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:300}
+
+/* ---------- Zipper intro ---------- */
+#zipper{position:fixed;inset:0;z-index:400;display:flex;visibility:hidden}
+#zipper.on{visibility:visible}
+.zip-panel{position:absolute;top:0;bottom:0;width:calc(50% + 26px);background:#f5f5f7;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.zip-left{left:0;border-right:1px solid #e3e3e8}
+.zip-right{right:0;border-left:1px solid #e3e3e8}
+#zipper.open .zip-left{transform:translateX(-102%)}
+#zipper.open .zip-right{transform:translateX(102%)}
+.zip-tape{position:absolute;top:0;bottom:0;left:50%;width:52px;transform:translateX(-50%);z-index:2}
+.zip-tooth{position:absolute;width:11px;height:7px;border-radius:3px;background:linear-gradient(180deg,#c7c7cc,#aeaeb2);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.zip-tooth.l{right:27px;transform-origin:right center}
+.zip-tooth.r{left:27px;transform-origin:left center}
+#zipper.opening .zip-tooth.passed.l{transform:rotate(-38deg) translateX(-7px)}
+#zipper.opening .zip-tooth.passed.r{transform:rotate(38deg) translateX(7px)}
+.zip-tooth{transition:transform .18s ease-out}
+#zipPull{position:absolute;left:50%;top:0;transform:translate(-50%,0);width:44px;height:64px;z-index:3;cursor:grab;touch-action:none}
+#zipPull:active{cursor:grabbing}
+#zipPull .slider{margin:0 auto;width:26px;height:30px;border-radius:7px;background:linear-gradient(180deg,#e8e8ed,#c7c7cc);box-shadow:0 1px 3px rgba(0,0,0,.25),inset 0 1px 0 #fff}
+#zipPull .tab{margin:2px auto 0;width:30px;height:34px;border-radius:9px;background:#1d1d1f;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.3);letter-spacing:.02em}
+.zip-brand{position:absolute;top:12%;left:0;right:0;text-align:center;z-index:1;color:#1d1d1f;pointer-events:none;padding:0 24px}
+.zip-brand .zb-name{font-size:clamp(26px,5vw,40px);font-weight:700;letter-spacing:-.02em}
+.zip-brand .zb-sub{color:#6e6e73;font-size:15px;margin-top:6px}
+.zip-hint{position:absolute;bottom:7%;left:0;right:0;text-align:center;z-index:3;color:#6e6e73;font-size:13.5px;pointer-events:none}
+#zipSkip{position:absolute;bottom:calc(7% - 44px);left:50%;transform:translateX(-50%);z-index:3;background:none;border:1px solid #c7c7cc;border-radius:980px;color:#1d1d1f;font-size:13px;padding:6px 16px;cursor:pointer;font-family:inherit;background:rgba(255,255,255,.7)}
+@media (prefers-reduced-motion: reduce){.zip-panel{transition:none}.zip-tooth{transition:none}}
+
 /* Nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hairline)}
 .nav-inner{max-width:1080px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -34,6 +64,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav);backdr
 .nav-links a:hover{opacity:1;text-decoration:none}
 #themeToggle{background:none;border:1px solid var(--hairline);border-radius:980px;color:var(--text);font-size:12px;padding:5px 12px;cursor:pointer;font-family:inherit}
 #themeToggle:hover{border-color:var(--muted)}
+#paletteBtn{background:none;border:1px solid var(--hairline);border-radius:980px;color:var(--muted);font-size:12px;padding:5px 12px;cursor:pointer;font-family:inherit}
+#paletteBtn:hover{border-color:var(--muted);color:var(--text)}
 #menuBtn{display:none;background:none;border:none;color:var(--text);font-size:20px;cursor:pointer;padding:4px 8px}
 @media(max-width:720px){
   #menuBtn{display:block}
@@ -41,6 +73,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav);backdr
   .nav-links.open{display:flex}
   .nav-links a{font-size:16px}
 }
+
+/* Command palette */
+#paletteOverlay{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:250;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
+#paletteOverlay.on{display:flex}
+#palette{background:var(--surface);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.3);width:100%;max-width:560px;overflow:hidden}
+#paletteInput{width:100%;border:none;outline:none;background:transparent;color:var(--text);font-size:18px;padding:18px 20px;font-family:inherit;border-bottom:1px solid var(--hairline)}
+#paletteList{max-height:320px;overflow-y:auto;padding:8px}
+.pal-item{display:flex;justify-content:space-between;gap:14px;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:15px;color:var(--text)}
+.pal-item small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.pal-item.sel{background:var(--bg-alt)}
+.pal-empty{padding:16px 12px;color:var(--muted);font-size:14.5px}
 
 /* Hero */
 .hero{padding:148px 0 72px;text-align:center}
@@ -66,6 +109,11 @@ section.alt{background:var(--bg-alt)}
 h2{font-size:clamp(34px,5.5vw,52px);font-weight:700;letter-spacing:-.025em;line-height:1.08}
 .sec-sub{font-size:19px;color:var(--muted);margin-top:14px;max-width:720px;line-height:1.55}
 
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+
 /* Filters */
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 28px}
 .filter-btn{border:1px solid var(--hairline);background:var(--surface);color:var(--text);border-radius:980px;padding:8px 18px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .2s}
@@ -84,8 +132,20 @@ h2{font-size:clamp(34px,5.5vw,52px);font-weight:700;letter-spacing:-.025em;line-
 .metrics{display:flex;gap:22px;flex-wrap:wrap;margin:20px 0;padding-top:18px;border-top:1px solid var(--hairline)}
 .metric b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em}
 .metric span{font-size:12px;color:var(--muted)}
-.card-links{display:flex;gap:20px;font-size:15px;font-weight:500}
+.card-links{display:flex;gap:20px;font-size:15px;font-weight:500;align-items:center}
 .card-links a::after{content:" ›"}
+.card-star{margin-left:auto;color:var(--muted);font-size:13.5px;font-weight:600}
+.card-star::after{content:""!important}
+
+/* Terminal */
+.term{background:var(--term-bg);color:var(--term-text);border-radius:18px;padding:26px 26px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.65;box-shadow:var(--shadow);margin-top:40px;text-align:left}
+.term-head{display:flex;gap:8px;margin-bottom:16px}
+.term-dot{width:12px;height:12px;border-radius:50%}
+#termOut{white-space:pre-wrap;word-break:break-word;max-height:320px;overflow-y:auto}
+#termOut .dim{color:#a1a1a6}
+.term-line{display:flex;gap:8px;align-items:baseline;margin-top:10px}
+.term-prompt{color:#30d158;font-weight:700}
+#termInput{flex:1;background:transparent;border:none;outline:none;color:var(--term-text);font:inherit;caret-color:#30d158}
 
 /* Experience */
 .timeline{margin-top:44px}
@@ -108,6 +168,7 @@ h2{font-size:clamp(34px,5.5vw,52px);font-weight:700;letter-spacing:-.025em;line-
 .oss:last-child{border-bottom:1px solid var(--hairline)}
 .oss b{font-size:17px}
 .oss span{color:var(--muted);font-size:14.5px}
+.oss .merged{color:#1a7f37;font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
 
 /* Skills */
 .skill-rows{margin-top:40px}
@@ -128,6 +189,11 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
 </head>
 <body>
 
+<div id="progress"></div>
+
+<!-- Zipper intro: built by JS so no-JS visitors are never blocked -->
+<div id="zipper" aria-hidden="true"></div>
+
 <nav>
   <div class="nav-inner">
     <a class="nav-name" href="#top">Amlakbekalu Achule</a>
@@ -139,36 +205,44 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       <a href="#opensource">Open Source</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
+      <button id="paletteBtn" aria-label="Open command palette">⌘K</button>
       <button id="themeToggle" aria-label="Toggle appearance">Dark</button>
     </div>
   </div>
 </nav>
 
+<div id="paletteOverlay" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div id="palette">
+    <input id="paletteInput" type="text" placeholder="Jump to a project or section…" autocomplete="off">
+    <div id="paletteList"></div>
+  </div>
+</div>
+
 <header class="hero wrap" id="top">
   <p class="eyebrow">Columbia University · New York</p>
   <h1>Systems, markets,<br>and mathematics.</h1>
   <p class="hero-sub">Amlakbekalu Achule — Computer Science &amp; Applied Mathematics, Class of 2028. C.P. Davis Scholar.</p>
-  <p class="hero-desc">I build the hard parts from scratch: a supply-chain stress test from 1,152 SEC filings, an autodiff engine, Raft consensus with fault injection, and a persistent-homology engine — each with tests, a live demo, and numbers I can defend.</p>
+  <p class="hero-desc">I build the hard parts from scratch: a supply-chain stress test from 1,152 SEC filings, an autodiff engine with second-order derivatives and a Transformer, Raft consensus with membership changes, and a persistent-homology engine — each with hundreds of tests, a live demo, and numbers I can defend.</p>
   <div class="hero-cta">
     <a class="btn btn-primary" href="#work">See the work</a>
     <a class="btn btn-ghost" href="https://github.com/amlakbekaluachule" target="_blank" rel="noopener">GitHub</a>
     <a class="btn btn-ghost" href="https://www.linkedin.com/in/amlakbekaluachule" target="_blank" rel="noopener">LinkedIn</a>
   </div>
   <div class="hero-stats">
-    <div class="stat"><b>1,152</b><span>SEC filings parsed</span></div>
+    <div class="stat"><b data-count="1152">0</b><span>SEC filings parsed</span></div>
     <div class="stat"><b>$3.0B</b><span>supplier revenue at risk modeled</span></div>
-    <div class="stat"><b>8</b><span>live project demos</span></div>
-    <div class="stat"><b>129+</b><span>tests across from-scratch systems</span></div>
+    <div class="stat"><b data-count="8">0</b><span>live project demos</span></div>
+    <div class="stat"><b><span data-count="1000">0</span>+</b><span>tests across the eight systems</span></div>
   </div>
 </header>
 
 <section class="alt" id="work">
   <div class="wrap">
-    <p class="sec-eyebrow">Selected Work</p>
-    <h2>Built from scratch.<br>Proven with tests.</h2>
-    <p class="sec-sub">Every project below is live. Open the demo, break it, read the code.</p>
+    <p class="sec-eyebrow reveal">Selected Work</p>
+    <h2 class="reveal">Built from scratch.<br>Proven with tests.</h2>
+    <p class="sec-sub reveal">Every project below is live. Open the demo, break it, read the code. Star counts are pulled live from GitHub — press ⌘K anywhere to jump straight to a project.</p>
 
-    <div class="filters" role="group" aria-label="Filter projects">
+    <div class="filters reveal" role="group" aria-label="Filter projects">
       <button class="filter-btn active" data-filter="all">All</button>
       <button class="filter-btn" data-filter="quant">Quant &amp; Finance</button>
       <button class="filter-btn" data-filter="systems">Systems</button>
@@ -177,143 +251,161 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     </div>
 
     <div class="grid" id="projectGrid">
-      <article class="card" data-cat="quant">
+      <article class="card reveal" data-cat="quant" id="card-shockwave">
         <p class="card-tag">Quantitative Research</p>
         <h3>Shockwave</h3>
-        <p>If Apple cuts orders 20%, which chip suppliers get hurt, and by how much? A supply-chain stress test built from SEC filings — unmasking anonymized “Customer A” disclosures, a quarterly stock-and-flow shock engine with inventory and bullwhip dynamics, Monte Carlo bands, systemic ranking, and an Excel model with live formulas. Backtested, with the misses stated.</p>
+        <p>If Apple cuts orders 20%, which suppliers get hurt, and by how much? A supply-chain stress test built from SEC filings — unmasking anonymized “Customer A” disclosures, a multi-round contagion engine that propagates shocks through the supplier graph, firm-level vulnerability scores for 69 companies, correlated Monte Carlo with VaR and expected shortfall, and an Excel model. Backtested, with the misses stated.</p>
         <div class="metrics">
           <div class="metric"><b>1,152</b><span>filings · 77 companies</span></div>
-          <div class="metric"><b>$3.0B</b><span>revenue at risk</span></div>
-          <div class="metric"><b>29</b><span>tests, Python/JS/Excel parity</span></div>
+          <div class="metric"><b>$3.03B</b><span>revenue at risk, base case</span></div>
+          <div class="metric"><b>59</b><span>tests, Python/JS/Excel parity</span></div>
         </div>
         <div class="card-links">
           <a href="https://amlakbekaluachule.github.io/shockwave/" target="_blank" rel="noopener">Live demo</a>
           <a href="https://github.com/amlakbekaluachule/shockwave" target="_blank" rel="noopener">Code</a>
+          <span class="card-star" data-repo="shockwave"></span>
         </div>
       </article>
 
-      <article class="card" data-cat="ml">
+      <article class="card reveal" data-cat="ml" id="card-tensorforge">
         <p class="card-tag">Machine Learning</p>
         <h3>TensorForge</h3>
-        <p>A reverse-mode autodiff and neural-network library from scratch in NumPy — broadcasting-aware backward passes, matmul gradients, stable cross-entropy, SGD and Adam, and numerical gradient checking. Train networks live in the browser playground.</p>
+        <p>A reverse-mode autodiff and neural-network library from scratch in NumPy — now with second-order derivatives (Hessians and Hessian-vector products), LayerNorm, BatchNorm, attention, and a working Transformer. A 111K-parameter character language model trained with it reaches validation perplexity 10.5, from a uniform baseline of 57.</p>
         <div class="metrics">
-          <div class="metric"><b>100%</b><span>XOR &amp; spiral accuracy</span></div>
-          <div class="metric"><b>18</b><span>tests incl. gradcheck</span></div>
-          <div class="metric"><b>NumPy</b><span>only dependency</span></div>
+          <div class="metric"><b>97.8%</b><span>MNIST test accuracy</span></div>
+          <div class="metric"><b>72</b><span>tests incl. gradcheck</span></div>
+          <div class="metric"><b>10.5</b><span>Transformer LM perplexity</span></div>
         </div>
         <div class="card-links">
           <a href="https://amlakbekaluachule.github.io/tensorforge/" target="_blank" rel="noopener">Live demo</a>
           <a href="https://github.com/amlakbekaluachule/tensorforge" target="_blank" rel="noopener">Code</a>
+          <span class="card-star" data-repo="tensorforge"></span>
         </div>
       </article>
 
-      <article class="card" data-cat="systems">
+      <article class="card reveal" data-cat="systems" id="card-raftlab">
         <p class="card-tag">Distributed Systems</p>
         <h3>RaftLab</h3>
-        <p>Raft consensus from scratch with a deterministic fault-injection simulator — partition the cluster, crash the leader, drop messages, and watch election safety, log matching, and leader completeness hold under an invariant checker.</p>
+        <p>Raft consensus from scratch, taken past the paper: joint-consensus membership changes, log compaction with chunked snapshot transfer, PreVote and CheckQuorum, and linearizable reads — all under a deterministic fault-injection simulator whose 150-seed chaos suite also catches deliberately broken mutant variants.</p>
         <div class="metrics">
-          <div class="metric"><b>50</b><span>chaos seeds converged</span></div>
-          <div class="metric"><b>36</b><span>tests</span></div>
+          <div class="metric"><b>150</b><span>chaos seeds, 0 violations</span></div>
+          <div class="metric"><b>330</b><span>tests</span></div>
           <div class="metric"><b>Stdlib</b><span>Python only</span></div>
         </div>
         <div class="card-links">
           <a href="https://amlakbekaluachule.github.io/raftlab/" target="_blank" rel="noopener">Live demo</a>
           <a href="https://github.com/amlakbekaluachule/raftlab" target="_blank" rel="noopener">Code</a>
+          <span class="card-star" data-repo="raftlab"></span>
         </div>
       </article>
 
-      <article class="card" data-cat="quant ml">
+      <article class="card reveal" data-cat="quant ml" id="card-homologylab">
         <p class="card-tag">Applied Mathematics</p>
         <h3>HomologyLab</h3>
-        <p>A persistent-homology engine from scratch: GF(2) boundary matrices, Betti numbers, Vietoris–Rips filtrations, matrix reduction with clearing, and exact bottleneck and Wasserstein distances between persistence diagrams.</p>
+        <p>A persistent-homology engine from scratch: Vietoris–Rips and alpha complexes, cubical persistence for image data, GF(2) matrix reduction, persistence landscapes and images, exact bottleneck and Wasserstein distances, and the Mapper algorithm — validated on tori, spheres, and noisy annuli against known topology.</p>
         <div class="metrics">
           <div class="metric"><b>[1, 2, 1]</b><span>torus Betti numbers</span></div>
-          <div class="metric"><b>46</b><span>tests</span></div>
+          <div class="metric"><b>316</b><span>tests</span></div>
           <div class="metric"><b>Exact</b><span>bottleneck distance</span></div>
         </div>
         <div class="card-links">
           <a href="https://amlakbekaluachule.github.io/homologylab/" target="_blank" rel="noopener">Live demo</a>
           <a href="https://github.com/amlakbekaluachule/homologylab" target="_blank" rel="noopener">Code</a>
+          <span class="card-star" data-repo="homologylab"></span>
         </div>
       </article>
 
-      <article class="card" data-cat="quant ml fullstack">
+      <article class="card reveal" data-cat="quant ml fullstack" id="card-safepay">
         <p class="card-tag">Finance · ML</p>
         <h3>SafePay</h3>
-        <p>Real-time credit-card fraud detection: FastAPI scoring service with SHAP explainability, a threshold lab with precision–recall curves and confusion matrices, attack-pattern injection, and a scalable backend with rate limiting and connection pooling.</p>
+        <p>Real-time fraud detection as a system, not a model demo: streaming scoring with per-card velocity features, PSI/KS drift monitoring, a model registry whose promotion gate blocks regressing challengers, shadow scoring, and an analyst case queue with a rule sandbox that replays history before any rule goes live.</p>
         <div class="metrics">
-          <div class="metric"><b>5</b><span>attack patterns simulated</span></div>
-          <div class="metric"><b>SHAP</b><span>per-decision explanations</span></div>
-          <div class="metric"><b>21/21</b><span>backend smoke checks</span></div>
+          <div class="metric"><b>0.704</b><span>PR-AUC on 284,807 real transactions</span></div>
+          <div class="metric"><b>0.79 / 0.76</b><span>precision / recall, held-out</span></div>
+          <div class="metric"><b>96</b><span>backend + demo tests</span></div>
         </div>
         <div class="card-links">
           <a href="https://amlakbekaluachule.github.io/SafePay/" target="_blank" rel="noopener">Live demo</a>
           <a href="https://github.com/amlakbekaluachule/SafePay" target="_blank" rel="noopener">Code</a>
+          <span class="card-star" data-repo="SafePay"></span>
         </div>
       </article>
 
-      <article class="card" data-cat="systems fullstack">
+      <article class="card reveal" data-cat="systems fullstack" id="card-intellicode">
         <p class="card-tag">Developer Tools</p>
         <h3>Intellicode Hub</h3>
-        <p>A code-intelligence platform with a faithful VS Code–replica interface — explorer, tabs, command palette, working terminal, Copilot-style chat — backed by React, Node, and PostgreSQL with real JWT auth and owner-scoped APIs.</p>
+        <p>A code-intelligence platform with a faithful VS Code–replica interface — explorer, tabs, command palette, working terminal — backed by React, Node, and PostgreSQL with real JWT auth, plus a from-scratch RGA sequence CRDT that makes documents converge under concurrent editing.</p>
         <div class="metrics">
-          <div class="metric"><b>28/28</b><span>backend tests</span></div>
+          <div class="metric"><b>CRDT</b><span>convergence-tested collaboration</span></div>
           <div class="metric"><b>JWT</b><span>+ Google OAuth</span></div>
           <div class="metric"><b>41/41</b><span>demo checks</span></div>
         </div>
         <div class="card-links">
           <a href="https://amlakbekaluachule.github.io/intellicode__hub/" target="_blank" rel="noopener">Live demo</a>
           <a href="https://github.com/amlakbekaluachule/intellicode__hub" target="_blank" rel="noopener">Code</a>
+          <span class="card-star" data-repo="intellicode__hub"></span>
         </div>
       </article>
 
-      <article class="card" data-cat="fullstack ml">
+      <article class="card reveal" data-cat="fullstack ml" id="card-scholarbot">
         <p class="card-tag">EdTech · AI</p>
         <h3>ScholarBot</h3>
-        <p>An AI tutoring platform on Next.js and Prisma: a six-course catalog, lesson player with tutor chat, quiz arena, SM-2 spaced-repetition flashcards, and per-account learning analytics.</p>
+        <p>An AI tutoring platform on Next.js and Prisma whose learning engine is real: SM-2 spaced repetition, Bayesian Knowledge Tracing over a prerequisite graph (the recommender never unlocks a concept early — property-tested), and document-grounded answers that quote their sources or abstain.</p>
         <div class="metrics">
-          <div class="metric"><b>24</b><span>lessons · 6 courses</span></div>
-          <div class="metric"><b>SM-2</b><span>flashcard scheduling</span></div>
+          <div class="metric"><b>BKT</b><span>knowledge tracing</span></div>
+          <div class="metric"><b>74</b><span>engine tests</span></div>
           <div class="metric"><b>47/47</b><span>demo checks</span></div>
         </div>
         <div class="card-links">
           <a href="https://amlakbekaluachule.github.io/scholarbot/" target="_blank" rel="noopener">Live demo</a>
           <a href="https://github.com/amlakbekaluachule/scholarbot" target="_blank" rel="noopener">Code</a>
+          <span class="card-star" data-repo="scholarbot"></span>
         </div>
       </article>
 
-      <article class="card" data-cat="systems fullstack">
+      <article class="card reveal" data-cat="systems fullstack" id="card-meetsync">
         <p class="card-tag">Real-Time Systems</p>
         <h3>MeetSync</h3>
-        <p>A meeting platform with WebRTC video, Socket.io signaling with Redis-adapter scale-out, GraphQL APIs, and a multi-timezone scheduler that ranks meeting times by fairness across a distributed team.</p>
+        <p>A meeting platform with WebRTC video, an SFU-style forwarding layer with a from-scratch GCC bandwidth estimator and simulcast switching, live transcription with speaker labels, rule-based action-item extraction, and a timezone engine that stays correct across DST transitions.</p>
         <div class="metrics">
-          <div class="metric"><b>WebRTC</b><span>+ P2P fallback</span></div>
-          <div class="metric"><b>28/28</b><span>smoke checks</span></div>
-          <div class="metric"><b>6</b><span>timezones scheduled</span></div>
+          <div class="metric"><b>GCC</b><span>bandwidth estimation</span></div>
+          <div class="metric"><b>55</b><span>tests + 28/28 smoke</span></div>
+          <div class="metric"><b>DST-safe</b><span>scheduling</span></div>
         </div>
         <div class="card-links">
           <a href="https://amlakbekaluachule.github.io/MeetSync/" target="_blank" rel="noopener">Live demo</a>
           <a href="https://github.com/amlakbekaluachule/MeetSync" target="_blank" rel="noopener">Code</a>
+          <span class="card-star" data-repo="MeetSync"></span>
         </div>
       </article>
+    </div>
+
+    <div class="term reveal" id="terminal" aria-label="Interactive terminal">
+      <div class="term-head">
+        <span class="term-dot" style="background:#ff5f57"></span>
+        <span class="term-dot" style="background:#febc2e"></span>
+        <span class="term-dot" style="background:#28c840"></span>
+      </div>
+      <div id="termOut"><span class="dim">bekalu@portfolio — type </span>help<span class="dim"> to see what this terminal can do.</span></div>
+      <div class="term-line"><span class="term-prompt">➜ ~</span><input id="termInput" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal input"></div>
     </div>
   </div>
 </section>
 
 <section id="experience">
   <div class="wrap">
-    <p class="sec-eyebrow">Experience</p>
-    <h2>Research to production.</h2>
+    <p class="sec-eyebrow reveal">Experience</p>
+    <h2 class="reveal">Research to production.</h2>
     <div class="timeline">
-      <div class="role">
+      <div class="role reveal">
         <p class="role-when">Jun – Aug 2026</p>
         <div>
           <h3>Undergraduate Research Fellow</h3>
           <p class="org">Columbia Fusion Research Center · New York</p>
-          <p>Developed a physics-based method to compute ψ<sub>high</sub> truncation boundaries for tokamak equilibria in GPEC (Julia) under Dr. Nikolas C. Logan, replacing hand-set cutoffs with values derived from resistive layer-width physics. Engineered a hybrid spline — cubic plus an analytically derived logarithmic divergence — and cross-validated two independent layer-width models (a Riccati ODE solver and a closed-form visco-resistive estimate) to within 0.1% in normalized flux. Merged a reusable helper into the GPEC codebase.</p>
+          <p>Developed a physics-based method to compute ψ<sub>high</sub> truncation boundaries for tokamak equilibria in GPEC (Julia) under Dr. Nikolas C. Logan, replacing hand-set cutoffs with values derived from resistive layer-width physics. Engineered a hybrid spline — cubic plus an analytically derived logarithmic divergence — and cross-validated two independent layer-width models (a Riccati ODE solver and a closed-form visco-resistive estimate) to within 0.1% in normalized flux.</p>
         </div>
       </div>
-      <div class="role">
+      <div class="role reveal">
         <p class="role-when">Oct 2025 – Jan 2026</p>
         <div>
           <h3>Backend Developer</h3>
@@ -321,15 +413,15 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
           <p>Designed a roommate-matching backend with FastAPI and PostgreSQL supporting 500+ concurrent users. Built real-time APIs and optimized relational schemas on Supabase, reducing query latency by 30%. Implemented Redis caching and matching heuristics, increasing successful matches by 25%.</p>
         </div>
       </div>
-      <div class="role">
+      <div class="role reveal">
         <p class="role-when">May – Aug 2025</p>
         <div>
           <h3>Machine Learning Intern</h3>
           <p class="org">Space Science and Geospatial Institute · Addis Ababa</p>
-          <p>Developed a production-grade Python library for space-weather image analysis processing 10,000 satellite images per day. Trained convolutional networks achieving 92% accuracy in solar-storm detection, and optimized NumPy/OpenCV preprocessing to cut end-to-end computation time by 60%.</p>
+          <p>Developed a Python library for space-weather image analysis processing 10,000 satellite images per day. Trained convolutional networks achieving 92% accuracy in solar-storm detection, and optimized NumPy/OpenCV preprocessing to cut end-to-end computation time by 60%.</p>
         </div>
       </div>
-      <div class="role">
+      <div class="role reveal">
         <p class="role-when">Sep 2024 – Present</p>
         <div>
           <h3>Student IT Technician</h3>
@@ -337,12 +429,12 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
           <p>Diagnose and resolve hardware, software, and AV issues across 100+ classrooms; configure podium PCs, projectors, and video-conferencing systems for in-person and hybrid instruction; tier-1/tier-2 support for faculty and students.</p>
         </div>
       </div>
-      <div class="role">
+      <div class="role reveal">
         <p class="role-when">Aug 2024 – May 2028</p>
         <div>
           <h3>B.S. Computer Science, Minor in Applied Mathematics</h3>
           <p class="org">Columbia University · New York</p>
-          <p>C.P. Davis Scholar — merit scholarship of approximately $450,000. Summer@SEAS Research Fellowship. Coursework: Data Structures, Computer Science Theory, Fundamentals of Computer Systems, Artificial Intelligence, Advanced Programming in C, Discrete Mathematics, Probability Theory.</p>
+          <p>C.P. Davis Scholar — one of Columbia's named scholars, selected by the admissions office. Summer@SEAS Research Fellow. Coursework: Data Structures, Computer Science Theory, Fundamentals of Computer Systems, Artificial Intelligence, Advanced Programming in C, Discrete Mathematics, Probability Theory.</p>
         </div>
       </div>
     </div>
@@ -351,32 +443,32 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
 
 <section class="alt" id="awards">
   <div class="wrap">
-    <p class="sec-eyebrow">Awards &amp; Leadership</p>
-    <h2>Recognized on three continents.</h2>
+    <p class="sec-eyebrow reveal">Awards &amp; Leadership</p>
+    <h2 class="reveal">Recognized on three continents.</h2>
     <div class="award-grid">
-      <div class="award">
-        <h3>NASA Space Apps — Gold</h3>
-        <p>Gold Medalist and Galactic Problem Solver, 2023 Addis Ababa round — ranked #1 nationwide in Ethiopia.</p>
+      <div class="award reveal">
+        <h3>NASA Space Apps 2023</h3>
+        <p>1st place in Ethiopia at the NASA Space Apps Challenge 2023.</p>
       </div>
-      <div class="award">
+      <div class="award reveal">
         <h3>C.P. Davis Scholar</h3>
-        <p>Merit-based scholarship at Columbia University for academic excellence, valued at approximately $450,000, plus a $6,000 Summer@SEAS research fellowship.</p>
+        <p>One of Columbia University's named scholars, selected by the admissions office. Summer@SEAS Research Fellow.</p>
       </div>
-      <div class="award">
+      <div class="award reveal">
         <h3>Olympiad Medalist &amp; Coach</h3>
         <p>Bronze, International Youth Math Challenge and International Astronomy &amp; Astrophysics Competition. Now coaching Team Ethiopia for the IOAA in physics modeling and numerical methods.</p>
       </div>
-      <div class="award">
+      <div class="award reveal">
         <h3>Columbia Robotics Club</h3>
         <p>Humanoid robotics: perception, sensor integration, and RRT-based motion planning.</p>
       </div>
-      <div class="award">
+      <div class="award reveal">
         <h3>GitHub Developer Program</h3>
-        <p>Developer Program Member; Pull Shark ×2 with 24 merged pull requests across eight production-grade repositories, each with a live demo.</p>
+        <p>Developer Program Member; Pull Shark ×2, earned through merged pull requests across eight production-grade repositories, each with a live demo.</p>
       </div>
-      <div class="award">
+      <div class="award reveal">
         <h3>Open-Source Contributor</h3>
-        <p>Pull requests to sktime, skpro, and SHAP — analytic distribution mathematics, dependency fixes, and plotting correctness.</p>
+        <p>Pull requests to sktime, skpro, and SHAP — analytic distribution mathematics, dependency fixes, and plotting correctness. HomologyLab is listed in awesome-tda.</p>
       </div>
     </div>
   </div>
@@ -384,38 +476,38 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
 
 <section id="opensource">
   <div class="wrap">
-    <p class="sec-eyebrow">Open Source</p>
-    <h2>Contributing upstream.</h2>
-    <p class="sec-sub">Real fixes to libraries other people depend on.</p>
+    <p class="sec-eyebrow reveal">Open Source</p>
+    <h2 class="reveal">Contributing upstream.</h2>
+    <p class="sec-sub reveal">Real fixes to libraries other people depend on.</p>
     <div class="oss-list">
-      <div class="oss"><b><a href="https://github.com/sktime/skpro/pull/1496" target="_blank" rel="noopener">skpro #1496</a></b><span>Analytic energy computation for the HalfNormal distribution — closed-form self- and cross-energy with derivation</span></div>
-      <div class="oss"><b><a href="https://github.com/shap/shap/pull/5477" target="_blank" rel="noopener">SHAP #5477</a></b><span>Fix partial-dependence plots ignoring a custom matplotlib axis</span></div>
-      <div class="oss"><b><a href="https://github.com/sktime/sktime/pull/12566" target="_blank" rel="noopener">sktime #12566</a></b><span>Declare the timesfm soft dependency for CiscoTSMForecaster, with regression tests</span></div>
-      <div class="oss"><b><a href="https://github.com/FatemehTarashi/awesome-tda/pull/12" target="_blank" rel="noopener">awesome-tda #12</a></b><span>List HomologyLab among Python topological-data-analysis tools</span></div>
+      <div class="oss reveal"><b><a href="https://github.com/FatemehTarashi/awesome-tda/pull/12" target="_blank" rel="noopener">awesome-tda #12</a></b><span>List HomologyLab among Python topological-data-analysis tools</span><span class="merged">Merged</span></div>
+      <div class="oss reveal"><b><a href="https://github.com/sktime/skpro/pull/1496" target="_blank" rel="noopener">skpro #1496</a></b><span>Analytic energy computation for the HalfNormal distribution — closed-form self- and cross-energy with derivation</span></div>
+      <div class="oss reveal"><b><a href="https://github.com/shap/shap/pull/5477" target="_blank" rel="noopener">SHAP #5477</a></b><span>Fix partial-dependence plots ignoring a custom matplotlib axis</span></div>
+      <div class="oss reveal"><b><a href="https://github.com/sktime/sktime/pull/12566" target="_blank" rel="noopener">sktime #12566</a></b><span>Declare the timesfm soft dependency for CiscoTSMForecaster, with regression tests</span></div>
     </div>
   </div>
 </section>
 
 <section class="alt" id="skills">
   <div class="wrap">
-    <p class="sec-eyebrow">Skills</p>
-    <h2>The toolkit.</h2>
+    <p class="sec-eyebrow reveal">Skills</p>
+    <h2 class="reveal">The toolkit.</h2>
     <div class="skill-rows">
-      <div class="skill-row"><h3>Languages</h3><p>Python, TypeScript, JavaScript, Java, Julia, Rust, Go, C++, C, SQL, HTML, CSS</p></div>
-      <div class="skill-row"><h3>Frameworks</h3><p>React, Next.js, Node.js, Express, FastAPI, Flask, Django, Tailwind CSS, Prisma, Socket.io, WebRTC, GraphQL</p></div>
-      <div class="skill-row"><h3>ML &amp; Data</h3><p>NumPy, Pandas, scikit-learn, OpenCV, XGBoost, SHAP, Matplotlib, Seaborn — autodiff, persistent homology, Monte Carlo, backtesting</p></div>
-      <div class="skill-row"><h3>Infrastructure</h3><p>PostgreSQL, Redis, Docker, AWS, Vercel, Render, Git, GitHub, Postman — rate limiting, connection pooling, horizontal scale-out</p></div>
+      <div class="skill-row reveal"><h3>Languages</h3><p>Python, JavaScript / TypeScript, C, Java, SQL, Julia</p></div>
+      <div class="skill-row reveal"><h3>Frameworks</h3><p>React, Next.js, Node.js, FastAPI, PostgreSQL, Redis, Docker, Git — WebRTC, Socket.io, GraphQL, Prisma</p></div>
+      <div class="skill-row reveal"><h3>ML &amp; Data</h3><p>NumPy, pandas, scikit-learn, XGBoost, SHAP — autodiff, persistent homology, Monte Carlo, backtesting, knowledge tracing</p></div>
+      <div class="skill-row reveal"><h3>Quant &amp; Finance</h3><p>Three-statement modeling, DCF valuation, scenario analysis, SEC filings (EDGAR), Excel modeling</p></div>
     </div>
   </div>
 </section>
 
 <section class="contact wrap" id="contact">
-  <p class="sec-eyebrow">Contact</p>
-  <h2>Let’s build something<br>worth measuring.</h2>
-  <p class="sec-sub" style="margin-left:auto;margin-right:auto">Open to software engineering, quantitative research, and finance internships — Spring and Summer 2027, and open to relocation.</p>
-  <div class="hero-cta">
+  <p class="sec-eyebrow reveal">Contact</p>
+  <h2 class="reveal">Let’s build something<br>worth measuring.</h2>
+  <p class="sec-sub reveal" style="margin-left:auto;margin-right:auto">Open to software engineering, quantitative research, and finance internships — Spring and Summer 2027, anywhere in the United States.</p>
+  <div class="hero-cta reveal">
     <a class="btn btn-primary" href="https://www.linkedin.com/in/amlakbekaluachule" target="_blank" rel="noopener">Connect on LinkedIn</a>
-    <a class="btn btn-ghost" href="https://github.com/amlakbekaluachule" target="_blank" rel="noopener">GitHub profile &amp; CV</a>
+    <a class="btn btn-ghost" href="https://github.com/amlakbekaluachule" target="_blank" rel="noopener">GitHub profile</a>
   </div>
 </section>
 
@@ -434,34 +526,285 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
 
 <script>
 (function(){
-  // Theme toggle (persisted)
-  var root=document.documentElement, btn=document.getElementById('themeToggle');
-  function apply(t){root.setAttribute('data-theme',t);btn.textContent=(t==='dark'?'Light':'Dark');try{localStorage.setItem('portfolio-theme',t)}catch(e){}}
-  var saved=null; try{saved=localStorage.getItem('portfolio-theme')}catch(e){}
-  apply(saved==='dark'?'dark':'light');
-  btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Mobile menu
-  var menuBtn=document.getElementById('menuBtn'), navLinks=document.getElementById('navLinks');
-  menuBtn.addEventListener('click',function(){
-    var open=navLinks.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  /* ---------------- Zipper intro ---------------- */
+  (function(){
+    var host = document.getElementById('zipper');
+    var seen = false;
+    try { seen = !!sessionStorage.getItem('bekalu-unzipped'); } catch(e) {}
+    if (seen || reduced) { host.style.display = 'none'; return; }
+
+    host.innerHTML =
+      '<div class="zip-panel zip-left"></div><div class="zip-panel zip-right"></div>' +
+      '<div class="zip-brand"><div class="zb-name">Amlakbekalu Achule</div>' +
+      '<div class="zb-sub">Computer Science &amp; Applied Mathematics · Columbia University</div></div>' +
+      '<div class="zip-tape" id="zipTape"></div>' +
+      '<div id="zipPull" role="button" aria-label="Unzip to enter the site"><div class="slider"></div><div class="tab">AA</div></div>' +
+      '<div class="zip-hint">Pull the zipper — or wait a moment</div>' +
+      '<button id="zipSkip" type="button">Skip intro</button>';
+    host.classList.add('on');
+    document.body.style.overflow = 'hidden';
+
+    var tape = document.getElementById('zipTape');
+    var pull = document.getElementById('zipPull');
+    var teeth = [];
+    function buildTeeth(){
+      tape.innerHTML = ''; teeth = [];
+      var step = 16, n = Math.ceil(window.innerHeight / step);
+      for (var i = 0; i < n; i++) {
+        ['l','r'].forEach(function(side){
+          var t = document.createElement('div');
+          t.className = 'zip-tooth ' + side;
+          t.style.top = (i * step + (side === 'r' ? step/2 : 0)) + 'px';
+          tape.appendChild(t); teeth.push({el: t, y: i * step + (side === 'r' ? step/2 : 0)});
+        });
+      }
+    }
+    buildTeeth();
+    window.addEventListener('resize', buildTeeth);
+
+    var H = window.innerHeight, progress = 0, done = false, animId = null;
+    function render(){
+      pull.style.top = (progress * (H - 90)) + 'px';
+      teeth.forEach(function(t){ t.el.classList.toggle('passed', t.y < progress * H - 6); });
+    }
+    function finish(){
+      if (done) return; done = true;
+      if (animId) cancelAnimationFrame(animId);
+      host.classList.add('opening');
+      // Run the pull the rest of the way, then part the panels.
+      var start = null, from = progress;
+      function stepFn(ts){
+        if (!start) start = ts;
+        var k = Math.min(1, (ts - start) / 450);
+        progress = from + (1 - from) * k; render();
+        if (k < 1) { animId = requestAnimationFrame(stepFn); return; }
+        host.classList.add('open');
+        pull.style.transition = 'opacity .4s'; pull.style.opacity = '0';
+        try { sessionStorage.setItem('bekalu-unzipped', '1'); } catch(e) {}
+        setTimeout(function(){
+          host.style.display = 'none';
+          document.body.style.overflow = '';
+        }, 1050);
+      }
+      animId = requestAnimationFrame(stepFn);
+    }
+    function auto(){
+      var start = null;
+      function stepFn(ts){
+        if (done) return;
+        if (!start) start = ts;
+        var k = Math.min(1, (ts - start) / 2100);
+        progress = k * k * (3 - 2 * k); // smoothstep
+        render();
+        if (k < 1) animId = requestAnimationFrame(stepFn); else finish();
+      }
+      animId = requestAnimationFrame(stepFn);
+    }
+    // Drag the pull yourself.
+    var dragging = false;
+    function onMove(e){
+      if (!dragging || done) return;
+      var y = (e.touches ? e.touches[0].clientY : e.clientY);
+      progress = Math.max(0, Math.min(1, y / H));
+      render();
+      if (progress > 0.82) finish();
+    }
+    pull.addEventListener('mousedown', function(){ dragging = true; if (animId) cancelAnimationFrame(animId); });
+    pull.addEventListener('touchstart', function(){ dragging = true; if (animId) cancelAnimationFrame(animId); }, {passive:true});
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('touchmove', onMove, {passive:true});
+    window.addEventListener('mouseup', function(){ if (dragging && !done) { dragging = false; auto(); } });
+    window.addEventListener('touchend', function(){ if (dragging && !done) { dragging = false; auto(); } });
+    document.getElementById('zipSkip').addEventListener('click', finish);
+    pull.addEventListener('click', function(){ if (!done) finish(); });
+    setTimeout(auto, 650);
+  })();
+
+  /* ---------------- Theme ---------------- */
+  var root = document.documentElement, themeBtn = document.getElementById('themeToggle');
+  function applyTheme(t){ root.setAttribute('data-theme', t); themeBtn.textContent = (t === 'dark' ? 'Light' : 'Dark'); try{ localStorage.setItem('portfolio-theme', t); }catch(e){} }
+  var savedTheme = null; try{ savedTheme = localStorage.getItem('portfolio-theme'); }catch(e){}
+  applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function(){ applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+
+  /* ---------------- Mobile menu ---------------- */
+  var menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
-  navLinks.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')})});
+  navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }); });
 
-  // Project filters
-  var filters=document.querySelectorAll('.filter-btn'), cards=document.querySelectorAll('#projectGrid .card');
+  /* ---------------- Project filters ---------------- */
+  var filters = document.querySelectorAll('.filter-btn'), cards = document.querySelectorAll('#projectGrid .card');
   filters.forEach(function(f){
-    f.addEventListener('click',function(){
-      filters.forEach(function(x){x.classList.remove('active')});
+    f.addEventListener('click', function(){
+      filters.forEach(function(x){ x.classList.remove('active'); });
       f.classList.add('active');
-      var cat=f.getAttribute('data-filter');
+      var cat = f.getAttribute('data-filter');
       cards.forEach(function(c){
-        var show=(cat==='all')||(c.getAttribute('data-cat').split(' ').indexOf(cat)>-1);
-        c.classList.toggle('hidden',!show);
+        var show = (cat === 'all') || (c.getAttribute('data-cat').split(' ').indexOf(cat) > -1);
+        c.classList.toggle('hidden', !show);
       });
     });
   });
+
+  /* ---------------- Reading progress ---------------- */
+  var progressBar = document.getElementById('progress');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    progressBar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }, {passive:true});
+
+  /* ---------------- Reveal on scroll + counters ---------------- */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold: 0.12}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){ if (io) io.observe(el); else el.classList.add('in'); });
+
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (isNaN(target) || reduced) { el.textContent = target.toLocaleString('en-US'); return; }
+    var start = null;
+    function stepFn(ts){
+      if (!start) start = ts;
+      var k = Math.min(1, (ts - start) / 1400);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US');
+      if (k < 1) requestAnimationFrame(stepFn);
+    }
+    requestAnimationFrame(stepFn);
+  }
+  var cio = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { animateCount(en.target); cio.unobserve(en.target); } });
+  }, {threshold: 0.4}) : null;
+  document.querySelectorAll('[data-count]').forEach(function(el){ if (cio) cio.observe(el); else animateCount(el); });
+
+  /* ---------------- Command palette ---------------- */
+  var DESTINATIONS = [
+    {label:'Shockwave — supply-chain stress test', hint:'Project · Quant', target:'#card-shockwave'},
+    {label:'TensorForge — autodiff + Transformer', hint:'Project · ML', target:'#card-tensorforge'},
+    {label:'RaftLab — Raft consensus, chaos-tested', hint:'Project · Systems', target:'#card-raftlab'},
+    {label:'HomologyLab — persistent homology', hint:'Project · Math/ML', target:'#card-homologylab'},
+    {label:'SafePay — fraud detection system', hint:'Project · Finance/ML', target:'#card-safepay'},
+    {label:'Intellicode Hub — code platform + CRDT', hint:'Project · Full-Stack', target:'#card-intellicode'},
+    {label:'ScholarBot — AI tutoring engine', hint:'Project · Full-Stack', target:'#card-scholarbot'},
+    {label:'MeetSync — meetings + SFU scheduling', hint:'Project · Real-Time', target:'#card-meetsync'},
+    {label:'Experience', hint:'Section', target:'#experience'},
+    {label:'Awards & Leadership', hint:'Section', target:'#awards'},
+    {label:'Open Source', hint:'Section', target:'#opensource'},
+    {label:'Skills', hint:'Section', target:'#skills'},
+    {label:'Contact', hint:'Section', target:'#contact'},
+    {label:'GitHub profile', hint:'External', target:'https://github.com/amlakbekaluachule'},
+    {label:'LinkedIn', hint:'External', target:'https://www.linkedin.com/in/amlakbekaluachule'}
+  ];
+  var overlay = document.getElementById('paletteOverlay'),
+      palInput = document.getElementById('paletteInput'),
+      palList = document.getElementById('paletteList'),
+      palItems = [], palSel = 0;
+  function palRender(query){
+    var q = (query || '').toLowerCase();
+    palItems = DESTINATIONS.filter(function(d){ return d.label.toLowerCase().indexOf(q) > -1 || d.hint.toLowerCase().indexOf(q) > -1; });
+    palSel = 0;
+    if (!palItems.length) { palList.innerHTML = '<div class="pal-empty">No matches — try “raft” or “fraud”.</div>'; return; }
+    palList.innerHTML = palItems.map(function(d, i){
+      return '<div class="pal-item' + (i === palSel ? ' sel' : '') + '" data-i="' + i + '"><span>' + d.label + '</span><small>' + d.hint + '</small></div>';
+    }).join('');
+    palList.querySelectorAll('.pal-item').forEach(function(el){
+      el.addEventListener('click', function(){ palGo(palItems[parseInt(el.getAttribute('data-i'), 10)]); });
+    });
+  }
+  function palGo(d){
+    palClose();
+    if (!d) return;
+    if (d.target.charAt(0) === '#') {
+      var el = document.querySelector(d.target);
+      if (el) el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'center'});
+    } else { window.open(d.target, '_blank', 'noopener'); }
+  }
+  function palOpen(){ overlay.classList.add('on'); palInput.value = ''; palRender(''); setTimeout(function(){ palInput.focus(); }, 30); }
+  function palClose(){ overlay.classList.remove('on'); }
+  document.getElementById('paletteBtn').addEventListener('click', palOpen);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) palClose(); });
+  palInput.addEventListener('input', function(){ palRender(palInput.value); });
+  palInput.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      palSel = (palSel + (e.key === 'ArrowDown' ? 1 : -1) + palItems.length) % Math.max(1, palItems.length);
+      palList.querySelectorAll('.pal-item').forEach(function(el, i){ el.classList.toggle('sel', i === palSel); });
+    } else if (e.key === 'Enter') { palGo(palItems[palSel]); }
+  });
+  document.addEventListener('keydown', function(e){
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); overlay.classList.contains('on') ? palClose() : palOpen(); }
+    if (e.key === 'Escape') palClose();
+  });
+
+  /* ---------------- Terminal ---------------- */
+  var termOut = document.getElementById('termOut'), termInput = document.getElementById('termInput');
+  var PROJECT_LINES = {
+    shockwave: 'Shockwave — SEC-filing supply-chain stress test. Apple −20% → −$3.03B supplier revenue (base case), contagion propagation, vulnerability ranking of 69 firms, correlated Monte Carlo. 59 tests. Demo: amlakbekaluachule.github.io/shockwave',
+    tensorforge: 'TensorForge — autodiff + neural nets from scratch in NumPy. Second-order derivatives, attention, Transformer LM at perplexity 10.5, MNIST 97.8%. 72 tests.',
+    raftlab: 'RaftLab — Raft consensus past the paper: joint consensus, snapshots, PreVote, linearizable reads. 150 chaos seeds, 0 violations. 330 tests.',
+    homologylab: 'HomologyLab — persistent homology from scratch: Rips + alpha complexes, cubical persistence, Mapper, landscapes, Wasserstein distances. 316 tests.',
+    safepay: 'SafePay — fraud detection as a system: streaming velocity scoring, drift monitoring, model governance with a promotion gate, case management. PR-AUC 0.704 on 284,807 transactions. 96 tests.',
+    intellicode: 'Intellicode Hub — VS Code-replica code platform (React/Node/PostgreSQL) with a from-scratch RGA CRDT for collaborative editing.',
+    scholarbot: 'ScholarBot — tutoring platform with a real learning engine: SM-2 spaced repetition, Bayesian Knowledge Tracing, grounded answers that cite or abstain. 74 tests.',
+    meetsync: 'MeetSync — meetings with an SFU layer (GCC bandwidth estimation), transcription, action-item extraction, DST-safe scheduling. 55 tests + 28 smoke.'
+  };
+  function termPrint(text, dim){
+    var div = document.createElement('div');
+    if (dim) div.className = 'dim';
+    div.textContent = text;
+    termOut.appendChild(div);
+    termOut.scrollTop = termOut.scrollHeight;
+  }
+  function termRun(raw){
+    var cmd = raw.trim().toLowerCase();
+    termPrint('➜ ~ ' + raw);
+    if (!cmd) return;
+    if (cmd === 'help') {
+      termPrint('Commands: projects · <project name> (try: raftlab) · skills · contact · github · clear');
+    } else if (cmd === 'projects') {
+      termPrint('shockwave · tensorforge · raftlab · homologylab · safepay · intellicode · scholarbot · meetsync — type a name for details.');
+    } else if (PROJECT_LINES[cmd]) {
+      termPrint(PROJECT_LINES[cmd]);
+    } else if (cmd === 'skills') {
+      termPrint('Python · TypeScript · C · Java · SQL · Julia — autodiff, consensus protocols, persistent homology, Monte Carlo, DCF modeling.');
+    } else if (cmd === 'contact') {
+      termPrint('LinkedIn: linkedin.com/in/amlakbekaluachule · GitHub: github.com/amlakbekaluachule · Open to SWE / quant / finance internships, Spring & Summer 2027, USA.');
+    } else if (cmd === 'github') {
+      window.open('https://github.com/amlakbekaluachule', '_blank', 'noopener');
+      termPrint('Opening GitHub…');
+    } else if (cmd === 'clear') {
+      termOut.innerHTML = '';
+    } else if (cmd === 'whoami') {
+      termPrint('Amlakbekalu “Bekalu” Achule — Columbia CS + Applied Math ’28, C.P. Davis Scholar.');
+    } else {
+      termPrint('Unknown command: ' + cmd + ' — type help.', true);
+    }
+  }
+  termInput.addEventListener('keydown', function(e){
+    if (e.key === 'Enter') { termRun(termInput.value); termInput.value = ''; }
+  });
+  document.getElementById('terminal').addEventListener('click', function(){ termInput.focus(); });
+
+  /* ---------------- Live GitHub stars ---------------- */
+  fetch('https://api.github.com/users/amlakbekaluachule/repos?per_page=100')
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('github')); })
+    .then(function(repos){
+      var byName = {};
+      repos.forEach(function(repo){ byName[repo.name] = repo.stargazers_count; });
+      document.querySelectorAll('.card-star').forEach(function(el){
+        var n = byName[el.getAttribute('data-repo')];
+        if (typeof n === 'number') el.textContent = '★ ' + n + (n === 1 ? ' star' : ' stars');
+      });
+    })
+    .catch(function(){ /* offline or rate-limited: leave the counts blank */ });
 })();
 </script>
 </body>
