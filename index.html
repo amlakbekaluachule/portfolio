@@ -117,6 +117,44 @@ html[data-theme="dark"] .os-dock{background:rgba(30,30,32,.66);border-color:rgba
 .os-nn-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .os-nn-controls button{border:1px solid var(--hairline);background:var(--surface);color:var(--text);border-radius:980px;padding:6px 14px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
 .os-nn-controls span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+@keyframes winIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.os-win{animation:winIn .18s ease}
+/* Clock popover */
+.os-pop{position:absolute;top:42px;right:10px;width:252px;background:var(--surface);border:1px solid var(--hairline);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.3);padding:14px 16px;z-index:80;display:none;color:var(--text)}
+.os-pop.on{display:block}
+.os-pop h5{font-size:13px;margin-bottom:8px;letter-spacing:-.01em}
+.os-pop .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:11px;text-align:center}
+.os-pop .cal b{color:var(--muted);font-weight:600;padding:2px 0}
+.os-pop .cal span{padding:2px 0;border-radius:6px}
+.os-pop .cal span.today{background:var(--accent);color:#fff;font-weight:700}
+.os-pop .cal span.dim{opacity:.35}
+.os-pop .tz{display:flex;justify-content:space-between;font-size:12.5px;margin-top:10px;padding-top:10px;border-top:1px solid var(--hairline);font-variant-numeric:tabular-nums}
+.os-pop .tz span{color:var(--muted)}
+/* Activity Monitor */
+.mon-chart{margin-bottom:10px}
+.mon-chart label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px}
+.mon-chart label span{color:var(--muted);font-variant-numeric:tabular-nums}
+.mon-chart canvas{width:100%;height:44px;display:block;background:var(--bg-alt);border:1px solid var(--hairline);border-radius:8px}
+.mon-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.mon-table th{text-align:left;color:var(--muted);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--hairline)}
+.mon-table td{padding:4px 6px;border-bottom:1px solid var(--hairline);color:var(--text);font-variant-numeric:tabular-nums}
+.mon-table td.r,.mon-table th.r{text-align:right}
+/* Snake */
+.snake-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+#snakeCanvas{background:#0c1a12;border-radius:10px;border:1px solid var(--hairline);max-width:100%;height:auto}
+.snake-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.snake-row button{border:1px solid var(--hairline);background:var(--surface);color:var(--text);border-radius:980px;padding:6px 14px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
+.snake-dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px}
+.snake-dpad button{border:1px solid var(--hairline);background:var(--surface);color:var(--text);border-radius:10px;font-size:16px;cursor:pointer}
+.snake-score{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* GitHub Live */
+.gh-head{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 14px}
+.gh-head div b{display:block;font-size:19px;color:var(--text)}
+.gh-head div span{font-size:11.5px;color:var(--muted)}
+.gh-repo{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px solid var(--hairline);font-size:13.5px}
+.gh-repo a{font-weight:600}
+.gh-repo .lang{color:var(--muted);font-size:12px}
+.gh-repo .meta{margin-left:auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:720px){.os-screen{height:600px}.os-icon{width:78px}.os-icon .ic{width:44px;height:44px;font-size:20px}}
 
 /* Hero */
@@ -279,7 +317,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     <div class="stat"><b data-count="1152">0</b><span>SEC filings parsed</span></div>
     <div class="stat"><b>$3.0B</b><span>supplier revenue at risk modeled</span></div>
     <div class="stat"><b data-count="8">0</b><span>live project demos</span></div>
-    <div class="stat"><b><span data-count="1000">0</span>+</b><span>tests across the eight systems</span></div>
+    <div class="stat"><b><span data-count="1589">0</span></b><span>tests across the eight systems</span></div>
   </div>
 </header>
 
@@ -301,11 +339,11 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       <article class="card reveal" data-cat="quant" id="card-shockwave">
         <p class="card-tag">Quantitative Research</p>
         <h3>Shockwave</h3>
-        <p>If Apple cuts orders 20%, which suppliers get hurt, and by how much? A supply-chain stress test built from SEC filings — unmasking anonymized “Customer A” disclosures, a multi-round contagion engine that propagates shocks through the supplier graph, firm-level vulnerability scores for 69 companies, correlated Monte Carlo with VaR and expected shortfall, and an Excel model. Backtested, with the misses stated.</p>
+        <p>If Apple cuts orders 20%, which suppliers get hurt, and by how much? A supply-chain stress test built from SEC filings — unmasking anonymized “Customer A” disclosures, a multi-round contagion engine that propagates shocks through the supplier graph, firm-level vulnerability scores for 69 companies, correlated Monte Carlo with VaR and expected shortfall, an Excel model, reverse stress testing (name the loss, solve for the shock), and an FX channel. Backtested, with the misses stated.</p>
         <div class="metrics">
           <div class="metric"><b>1,152</b><span>filings · 77 companies</span></div>
           <div class="metric"><b>$3.03B</b><span>revenue at risk, base case</span></div>
-          <div class="metric"><b>59</b><span>tests, Python/JS/Excel parity</span></div>
+          <div class="metric"><b>106</b><span>tests, Python/JS/Excel parity</span></div>
         </div>
         <div class="card-links">
           <a href="https://amlakbekaluachule.github.io/shockwave/" target="_blank" rel="noopener">Live demo</a>
@@ -317,10 +355,10 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       <article class="card reveal" data-cat="ml" id="card-tensorforge">
         <p class="card-tag">Machine Learning</p>
         <h3>TensorForge</h3>
-        <p>A reverse-mode autodiff and neural-network library from scratch in NumPy — now with second-order derivatives (Hessians and Hessian-vector products), LayerNorm, BatchNorm, attention, and a working Transformer. A 111K-parameter character language model trained with it reaches validation perplexity 10.5, from a uniform baseline of 57.</p>
+        <p>A reverse-mode autodiff and neural-network library from scratch in NumPy — now with second-order derivatives (Hessians and Hessian-vector products), LayerNorm, BatchNorm, attention, and a working Transformer — plus DataLoader pipelines, LR schedulers (incl. OneCycle), Xavier/Kaiming initialization, and checkpointing that resumes a run bit-exact. A 111K-parameter character language model trained with it reaches validation perplexity 10.5, from a uniform baseline of 57.</p>
         <div class="metrics">
           <div class="metric"><b>97.8%</b><span>MNIST test accuracy</span></div>
-          <div class="metric"><b>72</b><span>tests incl. gradcheck</span></div>
+          <div class="metric"><b>142</b><span>tests incl. gradcheck</span></div>
           <div class="metric"><b>10.5</b><span>Transformer LM perplexity</span></div>
         </div>
         <div class="card-links">
@@ -333,10 +371,10 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       <article class="card reveal" data-cat="systems" id="card-raftlab">
         <p class="card-tag">Distributed Systems</p>
         <h3>RaftLab</h3>
-        <p>Raft consensus from scratch, taken past the paper: joint-consensus membership changes, log compaction with chunked snapshot transfer, PreVote and CheckQuorum, and linearizable reads — all under a deterministic fault-injection simulator whose 150-seed chaos suite also catches deliberately broken mutant variants.</p>
+        <p>Raft consensus from scratch, taken past the paper: joint-consensus membership changes, log compaction with chunked snapshot transfer, PreVote and CheckQuorum, linearizable reads with ReadIndex batching, leadership transfer, and a segmented on-disk log store — all under a deterministic fault-injection simulator whose 150-seed chaos suite also catches deliberately broken mutant variants.</p>
         <div class="metrics">
           <div class="metric"><b>150</b><span>chaos seeds, 0 violations</span></div>
-          <div class="metric"><b>330</b><span>tests</span></div>
+          <div class="metric"><b>381</b><span>tests</span></div>
           <div class="metric"><b>Stdlib</b><span>Python only</span></div>
         </div>
         <div class="card-links">
@@ -349,10 +387,10 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       <article class="card reveal" data-cat="quant ml" id="card-homologylab">
         <p class="card-tag">Applied Mathematics</p>
         <h3>HomologyLab</h3>
-        <p>A persistent-homology engine from scratch: Vietoris–Rips and alpha complexes, cubical persistence for image data, GF(2) matrix reduction, persistence landscapes and images, exact bottleneck and Wasserstein distances, and the Mapper algorithm — validated on tori, spheres, and noisy annuli against known topology.</p>
+        <p>A persistent-homology engine from scratch: Vietoris–Rips and alpha complexes, cubical persistence for image data, GF(2) matrix reduction, persistence landscapes and images, exact bottleneck and Wasserstein distances, the Mapper algorithm, witness complexes for large point clouds, outlier-robust DTM filtrations, sliced Wasserstein kernels, and vineyards that track diagrams as points move — validated on tori, spheres, and noisy annuli against known topology.</p>
         <div class="metrics">
           <div class="metric"><b>[1, 2, 1]</b><span>torus Betti numbers</span></div>
-          <div class="metric"><b>316</b><span>tests</span></div>
+          <div class="metric"><b>380</b><span>tests</span></div>
           <div class="metric"><b>Exact</b><span>bottleneck distance</span></div>
         </div>
         <div class="card-links">
@@ -365,11 +403,11 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       <article class="card reveal" data-cat="quant ml fullstack" id="card-safepay">
         <p class="card-tag">Finance · ML</p>
         <h3>SafePay</h3>
-        <p>Real-time fraud detection as a system, not a model demo: streaming scoring with per-card velocity features, PSI/KS drift monitoring, a model registry whose promotion gate blocks regressing challengers, shadow scoring, and an analyst case queue with a rule sandbox that replays history before any rule goes live.</p>
+        <p>Real-time fraud detection as a system, not a model demo: streaming scoring with per-card velocity features, PSI/KS drift monitoring, a model registry whose promotion gate blocks regressing challengers, shadow scoring, an analyst case queue with a rule sandbox that replays history before any rule goes live, transaction-graph mule-ring detection, and a point-in-time feature store that refuses to score on stale features.</p>
         <div class="metrics">
           <div class="metric"><b>0.704</b><span>PR-AUC on 284,807 real transactions</span></div>
           <div class="metric"><b>0.79 / 0.76</b><span>precision / recall, held-out</span></div>
-          <div class="metric"><b>96</b><span>backend + demo tests</span></div>
+          <div class="metric"><b>170</b><span>backend + demo tests</span></div>
         </div>
         <div class="card-links">
           <a href="https://amlakbekaluachule.github.io/SafePay/" target="_blank" rel="noopener">Live demo</a>
@@ -381,11 +419,11 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       <article class="card reveal" data-cat="systems fullstack" id="card-intellicode">
         <p class="card-tag">Developer Tools</p>
         <h3>Intellicode Hub</h3>
-        <p>A code-intelligence platform with a faithful VS Code–replica interface — explorer, tabs, command palette, working terminal — backed by React, Node, and PostgreSQL with real JWT auth, plus a from-scratch RGA sequence CRDT that makes documents converge under concurrent editing.</p>
+        <p>A code-intelligence platform with a faithful VS Code–replica interface — explorer, tabs, command palette, working terminal — backed by React, Node, and PostgreSQL with real JWT auth, plus a from-scratch RGA sequence CRDT that makes documents converge under concurrent editing, a statistical code-completion engine, rename-symbol refactoring, an in-sandbox test runner whose verdicts the submitted code cannot fake, and a cyclomatic-complexity analyzer.</p>
         <div class="metrics">
           <div class="metric"><b>CRDT</b><span>convergence-tested collaboration</span></div>
           <div class="metric"><b>JWT</b><span>+ Google OAuth</span></div>
-          <div class="metric"><b>41/41</b><span>demo checks</span></div>
+          <div class="metric"><b>99</b><span>backend tests</span></div>
         </div>
         <div class="card-links">
           <a href="https://amlakbekaluachule.github.io/intellicode__hub/" target="_blank" rel="noopener">Live demo</a>
@@ -397,11 +435,11 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       <article class="card reveal" data-cat="fullstack ml" id="card-scholarbot">
         <p class="card-tag">EdTech · AI</p>
         <h3>ScholarBot</h3>
-        <p>An AI tutoring platform on Next.js and Prisma whose learning engine is real: SM-2 spaced repetition, Bayesian Knowledge Tracing over a prerequisite graph (the recommender never unlocks a concept early — property-tested), and document-grounded answers that quote their sources or abstain.</p>
+        <p>An AI tutoring platform on Next.js and Prisma whose learning engine is real: SM-2 spaced repetition, Bayesian Knowledge Tracing over a prerequisite graph (the recommender never unlocks a concept early — property-tested), document-grounded answers that quote their sources or abstain, Platt-calibrated mastery confidence (calibration error 0.149 → 0.014), cloze questions generated from your own notes, and a study-plan optimizer that allocates minutes by marginal gain.</p>
         <div class="metrics">
           <div class="metric"><b>BKT</b><span>knowledge tracing</span></div>
-          <div class="metric"><b>74</b><span>engine tests</span></div>
-          <div class="metric"><b>47/47</b><span>demo checks</span></div>
+          <div class="metric"><b>168</b><span>engine tests</span></div>
+          <div class="metric"><b>0.014</b><span>calibration error (ECE)</span></div>
         </div>
         <div class="card-links">
           <a href="https://amlakbekaluachule.github.io/scholarbot/" target="_blank" rel="noopener">Live demo</a>
@@ -413,10 +451,10 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       <article class="card reveal" data-cat="systems fullstack" id="card-meetsync">
         <p class="card-tag">Real-Time Systems</p>
         <h3>MeetSync</h3>
-        <p>A meeting platform with WebRTC video, an SFU-style forwarding layer with a from-scratch GCC bandwidth estimator and simulcast switching, live transcription with speaker labels, rule-based action-item extraction, and a timezone engine that stays correct across DST transitions.</p>
+        <p>A meeting platform with WebRTC video, an SFU-style forwarding layer with a from-scratch GCC bandwidth estimator and simulcast switching, live transcription with speaker labels, rule-based action-item extraction with follow-through tracking, a timezone engine that stays correct across DST transitions, talk-time analytics with a meeting-health score, a meeting cost estimator, and a call-quality predictor that flags congestion before the call collapses.</p>
         <div class="metrics">
           <div class="metric"><b>GCC</b><span>bandwidth estimation</span></div>
-          <div class="metric"><b>55</b><span>tests + 28/28 smoke</span></div>
+          <div class="metric"><b>115</b><span>tests + 28/28 smoke</span></div>
           <div class="metric"><b>DST-safe</b><span>scheduling</span></div>
         </div>
         <div class="card-links">
@@ -528,6 +566,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     <p class="sec-sub reveal">Real fixes to libraries other people depend on.</p>
     <div class="oss-list">
       <div class="oss reveal"><b><a href="https://github.com/FatemehTarashi/awesome-tda/pull/12" target="_blank" rel="noopener">awesome-tda #12</a></b><span>List HomologyLab among Python topological-data-analysis tools</span><span class="merged">Merged</span></div>
+      <div class="oss reveal"><b><a href="https://github.com/josephmisiti/awesome-machine-learning/pull/1530" target="_blank" rel="noopener">awesome-machine-learning #1530</a></b><span>List TensorForge among Python machine-learning frameworks</span><span class="merged">Merged</span></div>
       <div class="oss reveal"><b><a href="https://github.com/sktime/skpro/pull/1496" target="_blank" rel="noopener">skpro #1496</a></b><span>Analytic energy computation for the HalfNormal distribution — closed-form self- and cross-energy with derivation</span></div>
       <div class="oss reveal"><b><a href="https://github.com/shap/shap/pull/5477" target="_blank" rel="noopener">SHAP #5477</a></b><span>Fix partial-dependence plots ignoring a custom matplotlib axis</span></div>
       <div class="oss reveal"><b><a href="https://github.com/sktime/sktime/pull/12566" target="_blank" rel="noopener">sktime #12566</a></b><span>Declare the timesfm soft dependency for CiscoTSMForecaster, with regression tests</span></div>
@@ -700,14 +739,14 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
   /* ---------------- Terminal ---------------- */
   var termOut = document.getElementById('termOut'), termInput = document.getElementById('termInput');
   var PROJECT_LINES = {
-    shockwave: 'Shockwave — SEC-filing supply-chain stress test. Apple −20% → −$3.03B supplier revenue (base case), contagion propagation, vulnerability ranking of 69 firms, correlated Monte Carlo. 59 tests. Demo: amlakbekaluachule.github.io/shockwave',
-    tensorforge: 'TensorForge — autodiff + neural nets from scratch in NumPy. Second-order derivatives, attention, Transformer LM at perplexity 10.5, MNIST 97.8%. 72 tests.',
-    raftlab: 'RaftLab — Raft consensus past the paper: joint consensus, snapshots, PreVote, linearizable reads. 150 chaos seeds, 0 violations. 330 tests.',
-    homologylab: 'HomologyLab — persistent homology from scratch: Rips + alpha complexes, cubical persistence, Mapper, landscapes, Wasserstein distances. 316 tests.',
-    safepay: 'SafePay — fraud detection as a system: streaming velocity scoring, drift monitoring, model governance with a promotion gate, case management. PR-AUC 0.704 on 284,807 transactions. 96 tests.',
+    shockwave: 'Shockwave — SEC-filing supply-chain stress test. Apple −20% → −$3.03B supplier revenue (base case), contagion propagation, vulnerability ranking of 69 firms, correlated Monte Carlo, reverse stress testing, FX channel. 106 tests. Demo: amlakbekaluachule.github.io/shockwave',
+    tensorforge: 'TensorForge — autodiff + neural nets from scratch in NumPy. Second-order derivatives, attention, Transformer LM at perplexity 10.5, MNIST 97.8%. 142 tests.',
+    raftlab: 'RaftLab — Raft consensus past the paper: joint consensus, snapshots, PreVote, linearizable reads, leadership transfer, segmented log store. 150 chaos seeds, 0 violations. 381 tests.',
+    homologylab: 'HomologyLab — persistent homology from scratch: Rips + alpha complexes, cubical persistence, Mapper, landscapes, Wasserstein distances, witness complexes, DTM, vineyards. 380 tests.',
+    safepay: 'SafePay — fraud detection as a system: streaming velocity scoring, drift monitoring, model governance with a promotion gate, case management. PR-AUC 0.704 on 284,807 transactions. Mule-ring detection, point-in-time feature store. 170 tests.',
     intellicode: 'Intellicode Hub — VS Code-replica code platform (React/Node/PostgreSQL) with a from-scratch RGA CRDT for collaborative editing.',
-    scholarbot: 'ScholarBot — tutoring platform with a real learning engine: SM-2 spaced repetition, Bayesian Knowledge Tracing, grounded answers that cite or abstain. 74 tests.',
-    meetsync: 'MeetSync — meetings with an SFU layer (GCC bandwidth estimation), transcription, action-item extraction, DST-safe scheduling. 55 tests + 28 smoke.'
+    scholarbot: 'ScholarBot — tutoring platform with a real learning engine: SM-2 spaced repetition, Bayesian Knowledge Tracing, grounded answers that cite or abstain. Calibrated confidence, cloze generation, study-plan optimizer. 168 tests.',
+    meetsync: 'MeetSync — meetings with an SFU layer (GCC bandwidth estimation), transcription, action-item extraction, DST-safe scheduling, talk-time analytics, cost estimator. 115 tests + 28 smoke.'
   };
   function termPrint(text, dim){
     var div = document.createElement('div');
@@ -774,7 +813,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     ['Starting consensus cluster ......... <span class="ok">OK</span> (5 nodes, term 1)', ''],
     ['Electing leader .................... node-3 <span class="ok">OK</span>', ''],
     ['Indexing 1,152 SEC filings ......... <span class="ok">OK</span>', ''],
-    ['Verifying 1,000+ tests ............. <span class="ok">OK</span>', ''],
+    ['Verifying 1,589 tests ............. <span class="ok">OK</span>', ''],
     ['Calibrating Monte Carlo ............ <span class="ok">OK</span>', ''],
     ['Starting window server ............. <span class="ok">OK</span>', '']
   ];
@@ -820,18 +859,21 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     meetsync: { name: 'MeetSync', icon: 'Ms', color: '#ff6482', w: 520, h: 430 },
     playground: { name: 'NN Playground', icon: 'ƒx', color: '#64d2ff', w: 560, h: 500 },
     terminal: { name: 'Terminal', icon: '>_', color: '#3a3a3c', w: 560, h: 400 },
+    monitor: { name: 'Activity Monitor', icon: 'Am', color: '#ff453a', w: 520, h: 520 },
+    github: { name: 'GitHub Live', icon: 'Gh', color: '#24292f', w: 540, h: 480 },
+    snake: { name: 'Snake', icon: 'Sn', color: '#ffd60a', w: 380, h: 520 },
     demo: { name: 'Live Demo', icon: '▶', color: '#0a84ff', w: 700, h: 500 }
   };
   var INFO = {
-    about: { tag: 'Amlakbekalu “Bekalu” Achule', body: 'Columbia University, B.S. Computer Science + Minor in Applied Mathematics, Class of 2028. C.P. Davis Scholar and Summer@SEAS Research Fellow. I build hard systems from scratch and prove them with tests. Open to SWE, quant, and finance internships — Spring & Summer 2027, anywhere in the USA.', metrics: [['2028','Columbia class'],['8','systems built'],['1,000+','tests written']], demo: null, code: 'https://github.com/amlakbekaluachule' },
-    shockwave: { tag: 'Quantitative Research', body: 'Supply-chain stress test from 1,152 SEC filings. Unmasks anonymized “Customer A” disclosures, propagates shocks through the supplier graph round by round, scores the vulnerability of 69 firms, and prices tail risk with correlated Monte Carlo (VaR / expected shortfall). Backtested — with the misses published, not hidden.', metrics: [['$3.03B','revenue at risk'],['69','firms scored'],['59','tests']], demo: 'https://amlakbekaluachule.github.io/shockwave/', code: 'https://github.com/amlakbekaluachule/shockwave' },
-    tensorforge: { tag: 'Machine Learning', body: 'Reverse-mode autodiff and a neural-network library from scratch in NumPy: second-order derivatives (Hessians, HVPs), LayerNorm / BatchNorm / attention, AdamW, and a Transformer. The character LM trained with it reaches perplexity 10.5 from a uniform 57. Try the live version in the NN Playground app.', metrics: [['97.8%','MNIST accuracy'],['10.5','LM perplexity'],['72','tests']], demo: 'https://amlakbekaluachule.github.io/tensorforge/', code: 'https://github.com/amlakbekaluachule/tensorforge' },
-    raftlab: { tag: 'Distributed Systems', body: 'Raft consensus taken past the paper: joint-consensus membership changes, chunked snapshot transfer, PreVote + CheckQuorum, linearizable reads — under a deterministic fault-injection simulator. The 150-seed chaos suite holds all safety invariants, and catches three deliberately broken mutant Rafts.', metrics: [['150','chaos seeds'],['0','invariant violations'],['330','tests']], demo: 'https://amlakbekaluachule.github.io/raftlab/', code: 'https://github.com/amlakbekaluachule/raftlab' },
-    homologylab: { tag: 'Applied Mathematics', body: 'Persistent homology from scratch: Vietoris–Rips and alpha complexes, cubical persistence for images, GF(2) reduction, persistence landscapes and images, exact bottleneck and Wasserstein distances, and the Mapper algorithm. Validated against the known topology of tori, spheres, and noisy annuli.', metrics: [['[1, 2, 1]','torus Betti numbers'],['316','tests'],['4','complex types']], demo: 'https://amlakbekaluachule.github.io/homologylab/', code: 'https://github.com/amlakbekaluachule/homologylab' },
-    safepay: { tag: 'Finance · ML Systems', body: 'Fraud detection as a system: streaming scoring with per-card velocity features, PSI/KS drift monitoring, a model registry whose promotion gate blocks regressing challengers, shadow scoring, and an analyst case queue with a rule sandbox that replays history before activation.', metrics: [['0.704','PR-AUC, 284,807 txns'],['0.79 / 0.76','precision / recall'],['96','tests']], demo: 'https://amlakbekaluachule.github.io/SafePay/', code: 'https://github.com/amlakbekaluachule/SafePay' },
-    intellicode: { tag: 'Developer Tools', body: 'A code platform with a faithful VS Code-replica interface — explorer, tabs, palette, terminal — on React / Node / PostgreSQL with real JWT auth, plus a from-scratch RGA sequence CRDT whose convergence is proven by randomized multi-replica tests.', metrics: [['CRDT','convergent editing'],['JWT','+ Google OAuth'],['41/41','demo checks']], demo: 'https://amlakbekaluachule.github.io/intellicode__hub/', code: 'https://github.com/amlakbekaluachule/intellicode__hub' },
-    scholarbot: { tag: 'EdTech · AI', body: 'A tutoring platform whose learning engine is real: SM-2 spaced repetition, Bayesian Knowledge Tracing over a prerequisite graph (property-tested to never unlock a concept early), and document-grounded answers that quote their sources — or abstain.', metrics: [['BKT','knowledge tracing'],['74','engine tests'],['47/47','demo checks']], demo: 'https://amlakbekaluachule.github.io/scholarbot/', code: 'https://github.com/amlakbekaluachule/scholarbot' },
-    meetsync: { tag: 'Real-Time Systems', body: 'Meetings with an SFU forwarding layer: a from-scratch GCC bandwidth estimator drives simulcast layer switching; live transcription carries speaker labels and latency stats; action items are extracted deterministically; scheduling stays correct across DST transitions.', metrics: [['GCC','bandwidth estimation'],['55','tests + 28 smoke'],['DST-safe','scheduling']], demo: 'https://amlakbekaluachule.github.io/MeetSync/', code: 'https://github.com/amlakbekaluachule/MeetSync' }
+    about: { tag: 'Amlakbekalu “Bekalu” Achule', body: 'Columbia University, B.S. Computer Science + Minor in Applied Mathematics, Class of 2028. C.P. Davis Scholar and Summer@SEAS Research Fellow. I build hard systems from scratch and prove them with tests. Open to SWE, quant, and finance internships — Spring & Summer 2027, anywhere in the USA.', metrics: [['2028','Columbia class'],['8','systems built'],['1,589','tests written']], demo: null, code: 'https://github.com/amlakbekaluachule' },
+    shockwave: { tag: 'Quantitative Research', body: 'Supply-chain stress test from 1,152 SEC filings. Unmasks anonymized “Customer A” disclosures, propagates shocks through the supplier graph round by round, scores the vulnerability of 69 firms, and prices tail risk with correlated Monte Carlo (VaR / expected shortfall). Backtested — with the misses published, not hidden. Plus reverse stress testing (name the loss, solve for the shock), bootstrap confidence intervals, and an FX channel.', metrics: [['$3.03B','revenue at risk'],['69','firms scored'],['106','tests']], demo: 'https://amlakbekaluachule.github.io/shockwave/', code: 'https://github.com/amlakbekaluachule/shockwave' },
+    tensorforge: { tag: 'Machine Learning', body: 'Reverse-mode autodiff and a neural-network library from scratch in NumPy: second-order derivatives (Hessians, HVPs), LayerNorm / BatchNorm / attention, AdamW, and a Transformer. The character LM trained with it reaches perplexity 10.5 from a uniform 57. DataLoader pipelines, OneCycle scheduling, and checkpointing that resumes a run bit-exact round it out. Try the live version in the NN Playground app.', metrics: [['97.8%','MNIST accuracy'],['10.5','LM perplexity'],['142','tests']], demo: 'https://amlakbekaluachule.github.io/tensorforge/', code: 'https://github.com/amlakbekaluachule/tensorforge' },
+    raftlab: { tag: 'Distributed Systems', body: 'Raft consensus taken past the paper: joint-consensus membership changes, chunked snapshot transfer, PreVote + CheckQuorum, linearizable reads (batched), leadership transfer via TimeoutNow, and a segmented on-disk log store with crash recovery — under a deterministic fault-injection simulator. The 150-seed chaos suite holds all safety invariants, and catches three deliberately broken mutant Rafts.', metrics: [['150','chaos seeds'],['0','invariant violations'],['381','tests']], demo: 'https://amlakbekaluachule.github.io/raftlab/', code: 'https://github.com/amlakbekaluachule/raftlab' },
+    homologylab: { tag: 'Applied Mathematics', body: 'Persistent homology from scratch: Vietoris–Rips and alpha complexes, cubical persistence for images, GF(2) reduction, persistence landscapes and images, exact bottleneck and Wasserstein distances, the Mapper algorithm, witness complexes, outlier-robust DTM filtrations, sliced Wasserstein kernels, and vineyards. Validated against the known topology of tori, spheres, and noisy annuli.', metrics: [['[1, 2, 1]','torus Betti numbers'],['380','tests'],['6','complex types']], demo: 'https://amlakbekaluachule.github.io/homologylab/', code: 'https://github.com/amlakbekaluachule/homologylab' },
+    safepay: { tag: 'Finance · ML Systems', body: 'Fraud detection as a system: streaming scoring with per-card velocity features, PSI/KS drift monitoring, a model registry whose promotion gate blocks regressing challengers, shadow scoring, an analyst case queue with a rule sandbox, transaction-graph mule-ring detection, and a point-in-time feature store with freshness enforcement.', metrics: [['0.704','PR-AUC, 284,807 txns'],['0.79 / 0.76','precision / recall'],['170','tests']], demo: 'https://amlakbekaluachule.github.io/SafePay/', code: 'https://github.com/amlakbekaluachule/SafePay' },
+    intellicode: { tag: 'Developer Tools', body: 'A code platform with a faithful VS Code-replica interface — explorer, tabs, palette, terminal — on React / Node / PostgreSQL with real JWT auth, plus a from-scratch RGA sequence CRDT whose convergence is proven by randomized multi-replica tests — and a language toolchain of its own: statistical code completion, rename refactoring, an in-sandbox test runner, and a complexity analyzer.', metrics: [['CRDT','convergent editing'],['JWT','+ Google OAuth'],['99','backend tests']], demo: 'https://amlakbekaluachule.github.io/intellicode__hub/', code: 'https://github.com/amlakbekaluachule/intellicode__hub' },
+    scholarbot: { tag: 'EdTech · AI', body: 'A tutoring platform whose learning engine is real: SM-2 spaced repetition, Bayesian Knowledge Tracing over a prerequisite graph (property-tested to never unlock a concept early), document-grounded answers that quote their sources — or abstain — Platt-calibrated mastery confidence, cloze questions generated from your notes, and a study-plan optimizer.', metrics: [['BKT','knowledge tracing'],['168','engine tests'],['0.014','calibration ECE']], demo: 'https://amlakbekaluachule.github.io/scholarbot/', code: 'https://github.com/amlakbekaluachule/scholarbot' },
+    meetsync: { tag: 'Real-Time Systems', body: 'Meetings with an SFU forwarding layer: a from-scratch GCC bandwidth estimator drives simulcast layer switching; live transcription carries speaker labels and latency stats; action items are extracted deterministically; scheduling stays correct across DST transitions. Talk-time analytics, action-item follow-through, a meeting cost estimator, and a call-quality predictor that flags congestion before it collapses.', metrics: [['GCC','bandwidth estimation'],['115','tests + 28 smoke'],['DST-safe','scheduling']], demo: 'https://amlakbekaluachule.github.io/MeetSync/', code: 'https://github.com/amlakbekaluachule/MeetSync' }
   };
 
   var screen = document.getElementById('osScreen'),
@@ -839,7 +881,8 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       dock = document.getElementById('osDock'),
       activeAppLabel = document.getElementById('osActiveApp');
   if (!screen) return;
-  var zTop = 10, openWins = {}, cascade = 0;
+  var zTop = 10, openWins = {}, cascade = 0, focusedId = null;
+  window.__stops = {};
 
   // Clock
   var clock = document.getElementById('osClock');
@@ -854,7 +897,8 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
   var ICON_POS = {
     about: [18, 14], shockwave: [18, 118], tensorforge: [18, 222], raftlab: [18, 326],
     homologylab: [118, 14], safepay: [118, 118], intellicode: [118, 222], scholarbot: [118, 326],
-    meetsync: [218, 14], playground: [218, 118], terminal: [218, 222]
+    meetsync: [218, 14], playground: [218, 118], terminal: [218, 222], monitor: [218, 326],
+    snake: [318, 14], github: [318, 118]
   };
   Object.keys(ICON_POS).forEach(function(id){
     var app = APPS[id];
@@ -867,7 +911,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     desktop.appendChild(b);
   });
   // Dock
-  ['about','shockwave','tensorforge','raftlab','homologylab','safepay','intellicode','scholarbot','meetsync','playground','terminal'].forEach(function(id){
+  ['about','shockwave','tensorforge','raftlab','homologylab','safepay','intellicode','scholarbot','meetsync','playground','monitor','github','snake','terminal'].forEach(function(id){
     var app = APPS[id];
     var b = document.createElement('button');
     b.id = 'dock-' + id;
@@ -883,6 +927,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     if (d) d.classList.toggle('running', on);
   }
   function focusWin(id){
+    focusedId = id;
     Object.keys(openWins).forEach(function(k){ openWins[k].el.classList.toggle('focused', k === id); });
     var w = openWins[id];
     if (w) { w.el.style.zIndex = ++zTop; activeAppLabel.textContent = (APPS[id] || APPS.demo).name; }
@@ -894,6 +939,8 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     var rest = Object.keys(openWins);
     if (rest.length) focusWin(rest[rest.length - 1]); else activeAppLabel.textContent = 'Finder';
     if (id === 'playground' && window.__nnStop) window.__nnStop();
+    if (window.__stops[id]) { window.__stops[id](); delete window.__stops[id]; }
+    saveLayout();
   }
   function projectBody(id){
     var info = INFO[id];
@@ -905,7 +952,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       '<p><a href="' + info.code + '" target="_blank" rel="noopener">Source code</a>' +
       (info.demo ? ' · <a href="' + info.demo + '" target="_blank" rel="noopener">Live demo</a>' : '') + demoBtn + '</p>';
   }
-  function openApp(id, demoUrl){
+  function openApp(id, demoUrl, saved){
     if (openWins[id] && !demoUrl) { focusWin(id); openWins[id].el.style.display = 'flex'; return; }
     var app = demoUrl ? APPS.demo : APPS[id];
     var baseName = demoUrl ? (APPS[id.replace('demo-', '')] || APPS.demo).name : app.name;
@@ -916,6 +963,10 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     var x = Math.max(8, Math.min(deskW - w - 8, 240 + (cascade % 5) * 34));
     var y = Math.max(4, Math.min(deskH - h - 4, 26 + (cascade % 5) * 30));
     cascade++;
+    if (saved) {
+      w = Math.max(300, Math.min(saved.w, deskW - 16)); h = Math.max(200, Math.min(saved.h, deskH - 8));
+      x = Math.max(0, Math.min(saved.x, deskW - 80)); y = Math.max(0, Math.min(saved.y, deskH - 40));
+    }
     win.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;z-index:' + (++zTop);
     var title = demoUrl ? APPS.demo.name + ' — ' + baseName : app.name;
     win.innerHTML = '<div class="os-titlebar"><button class="tl close" aria-label="Close"></button><button class="tl min" aria-label="Minimize"></button><button class="tl max" aria-label="Maximize"></button><span class="tt">' + title + '</span></div>' +
@@ -928,6 +979,15 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       body.classList.add('flush');
       body.innerHTML = '<div class="os-term"><div class="out"></div><div class="row"><span class="pr">➜ ~</span><input type="text" autocomplete="off" spellcheck="false" aria-label="OS terminal input"></div></div>';
       wireTerminal(body);
+    } else if (id === 'monitor') {
+      body.innerHTML = '<h4>Activity Monitor</h4><p>Live load, modelled from what this desktop is actually doing — every open window is a process, and training the neural net really does spike the CPU.</p><div id="monCharts"></div><table class="mon-table"><thead><tr><th>Process</th><th class="r">% CPU</th><th class="r">Memory</th></tr></thead><tbody id="monProcs"></tbody></table><p class="snake-score" id="monUp"></p>';
+      startMonitor(body, id);
+    } else if (id === 'github') {
+      body.innerHTML = '<h4>GitHub — live</h4><p>Fetched from the public GitHub API just now, not hard-coded.</p><div id="ghBody"><p>Loading…</p></div>';
+      startGitHub(body);
+    } else if (id === 'snake') {
+      body.innerHTML = '<h4>Snake</h4><div class="snake-wrap"><canvas id="snakeCanvas" width="300" height="300"></canvas><div class="snake-row"><button id="snakeStart" type="button">Start</button><span class="snake-score" id="snakeScore">Score 0 · Best 0</span></div><div class="snake-dpad"><span></span><button data-dir="up" type="button" aria-label="Up">↑</button><span></span><button data-dir="left" type="button" aria-label="Left">←</button><button data-dir="down" type="button" aria-label="Down">↓</button><button data-dir="right" type="button" aria-label="Right">→</button></div><p class="snake-score">Arrow keys or WASD work too — while this window is focused.</p></div>';
+      startSnake(body, id);
     } else if (id === 'playground') {
       body.innerHTML = '<h4>A neural network, learning live</h4><p>This is a real 2–8–1 MLP with backpropagation, written in vanilla JS — the same math TensorForge implements in NumPy. It is learning to separate the spiral from the ring. Nothing is pre-rendered; every frame is computed in your browser.</p><canvas id="nnCanvas" width="480" height="300"></canvas><div class="os-nn-controls"><button id="nnRestart" type="button">Restart training</button><span id="nnStats">epoch 0 · loss —</span></div>';
       startNN(body);
@@ -942,7 +1002,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     setRunning(id, true);
     // Window controls
     win.querySelector('.close').addEventListener('click', function(){ closeWin(key); });
-    win.querySelector('.min').addEventListener('click', function(){ win.style.display = 'none'; });
+    win.querySelector('.min').addEventListener('click', function(){ win.style.display = 'none'; saveLayout(); });
     win.querySelector('.max').addEventListener('click', function(){
       var rec = openWins[key];
       if (rec.prev) { win.style.cssText = rec.prev; rec.prev = null; }
@@ -955,7 +1015,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       if (e.target.classList.contains('tl')) return;
       var sx = e.clientX - win.offsetLeft, sy = e.clientY - win.offsetTop;
       function mv(ev){ win.style.left = Math.max(-win.clientWidth + 90, Math.min(deskW - 60, ev.clientX - sx)) + 'px'; win.style.top = Math.max(0, Math.min(deskH - 40, ev.clientY - sy)) + 'px'; }
-      function up(){ window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); }
+      function up(){ window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); saveLayout(); }
       window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
     });
     // Resize
@@ -963,38 +1023,95 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       e.preventDefault();
       var sw = win.clientWidth, sh = win.clientHeight, sx = e.clientX, sy = e.clientY;
       function mv(ev){ win.style.width = Math.max(300, sw + ev.clientX - sx) + 'px'; win.style.height = Math.max(200, sh + ev.clientY - sy) + 'px'; }
-      function up(){ window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); }
+      function up(){ window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); saveLayout(); }
       window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
     });
     focusWin(key);
+    saveLayout();
   }
 
   /* -------- Terminal app (shares the page terminal's knowledge) -------- */
   var REPLIES = {
-    help: 'Commands: projects · <project name> · skills · contact · github · open <app> · clear',
+    help: 'Commands: projects · <project name> · ls · cd · cat · neofetch · skills · contact · github · open <app> · reset · clear — ↑/↓ for history, Tab completes.',
     projects: 'shockwave · tensorforge · raftlab · homologylab · safepay · intellicode · scholarbot · meetsync · playground',
     skills: 'Python · TypeScript · C · Java · SQL · Julia — autodiff, consensus, persistent homology, Monte Carlo, DCF.',
     contact: 'linkedin.com/in/amlakbekaluachule · github.com/amlakbekaluachule · SWE / quant / finance internships, Spring & Summer 2027, USA.',
     whoami: 'Amlakbekalu “Bekalu” Achule — Columbia CS + Applied Math ’28, C.P. Davis Scholar.',
-    shockwave: 'Apple −20% → −$3.03B supplier revenue. Contagion, vulnerability scores, correlated Monte Carlo. 59 tests.',
-    tensorforge: 'Autodiff from scratch: Hessians, attention, Transformer LM perplexity 10.5, MNIST 97.8%. 72 tests.',
-    raftlab: 'Raft past the paper: joint consensus, snapshots, PreVote, linearizable reads. 150 seeds, 0 violations. 330 tests.',
-    homologylab: 'Persistent homology: Rips + alpha + cubical, Mapper, Wasserstein. Torus Betti [1, 2, 1]. 316 tests.',
-    safepay: 'Fraud as a system: streaming velocity features, drift monitoring, promotion-gated model registry. PR-AUC 0.704.',
-    intellicode: 'VS Code-replica platform + from-scratch RGA CRDT for convergent collaborative editing.',
-    scholarbot: 'SM-2 + Bayesian Knowledge Tracing + grounded answers that cite or abstain. 74 tests.',
-    meetsync: 'SFU with GCC bandwidth estimation, transcription, action items, DST-safe scheduling. 55 tests.'
+    shockwave: 'Apple −20% → −$3.03B supplier revenue. Contagion, vulnerability scores, correlated Monte Carlo, reverse stress tests. 106 tests.',
+    tensorforge: 'Autodiff from scratch: Hessians, attention, Transformer LM perplexity 10.5, MNIST 97.8%. DataLoader, schedulers, checkpointing. 142 tests.',
+    raftlab: 'Raft past the paper: joint consensus, snapshots, PreVote, leadership transfer, segmented log store. 150 seeds, 0 violations. 381 tests.',
+    homologylab: 'Persistent homology: Rips + alpha + cubical, Mapper, Wasserstein, witness, DTM, vineyards. Torus Betti [1, 2, 1]. 380 tests.',
+    safepay: 'Fraud as a system: streaming velocity features, drift monitoring, promotion-gated model registry, mule-ring detection. PR-AUC 0.704. 170 tests.',
+    intellicode: 'VS Code-replica platform + from-scratch RGA CRDT, code completion, rename refactoring, in-sandbox test runner, complexity analyzer. 99 backend tests.',
+    scholarbot: 'SM-2 + Bayesian Knowledge Tracing + grounded answers that cite or abstain. Calibrated confidence, cloze generation. 168 tests.',
+    meetsync: 'SFU with GCC bandwidth estimation, transcription, action items, DST-safe scheduling, talk-time analytics, cost estimator. 115 tests.'
   };
+  var FS_PROJECTS = ['shockwave','tensorforge','raftlab','homologylab','safepay','intellicode','scholarbot','meetsync'];
   function wireTerminal(body){
     var out = body.querySelector('.out'), input = body.querySelector('input');
     function print(t){ var d = document.createElement('div'); d.textContent = t; out.appendChild(d); out.scrollTop = out.scrollHeight; }
-    print('BekaluOS terminal — type "help". Try "open raftlab".');
-    input.addEventListener('keydown', function(e){
-      if (e.key !== 'Enter') return;
-      var raw = input.value; input.value = '';
-      print('➜ ~ ' + raw);
+    var FS = {
+      '~': { dirs: ['projects'], files: { 'about.txt': REPLIES.whoami, 'skills.txt': REPLIES.skills, 'contact.txt': REPLIES.contact } },
+      '~/projects': { dirs: [], files: {} }
+    };
+    FS_PROJECTS.forEach(function(p){ FS['~/projects'].files[p + '.txt'] = REPLIES[p]; });
+    var cwd = '~', hist = [], hIdx = -1;
+    print('BekaluOS terminal — type "help". Try "neofetch", or "open raftlab".');
+    function neofetch(){
+      var art = [
+        '  ____       _         _        ____   ____',
+        ' | __ )  ___| | ____ _| |_   _ / __ \\ / ___|',
+        ' |  _ \\ / _ \\ |/ / _` | | | | | |  | |\\___ \\',
+        ' | |_) |  __/   < (_| | | |_| | |__| | ___) |',
+        ' |____/ \\___|_|\\_\\__,_|_|\\__,_|\\____/ |____/'
+      ];
+      var mins = Math.max(0, Math.floor(performance.now() / 60000));
+      var info = [
+        'bekalu@BekaluOS',
+        '─────────────────',
+        'OS: BekaluOS 2.0 (Columbia build)',
+        'Kernel: curiosity 28.0.0',
+        'Uptime: ' + mins + ' mins (this page)',
+        'Shell: bekalu-sh — history + tab completion',
+        'Projects: 8 systems · Tests: 1,589 passing',
+        'Theme: ' + (document.documentElement.getAttribute('data-theme') || 'light'),
+        'Currently: open to Spring & Summer 2027 internships'
+      ];
+      art.forEach(function(line, i){ print(line + (info[i] ? '   ' + info[i] : '')); });
+      for (var i = art.length; i < info.length; i++) print(' '.repeat(46) + info[i]);
+    }
+    function run(raw){
       var cmd = raw.trim().toLowerCase();
+      var parts = cmd.split(/\s+/);
       if (cmd === 'clear') { out.innerHTML = ''; return; }
+      if (cmd === 'neofetch') { neofetch(); return; }
+      if (cmd === 'pwd') { print(cwd); return; }
+      if (cmd === 'ls' || cmd.indexOf('ls ') === 0) {
+        var node = FS[cwd];
+        var listing = node.dirs.map(function(d){ return d + '/'; }).concat(Object.keys(node.files));
+        print(listing.length ? listing.join('   ') : '(empty)');
+        return;
+      }
+      if (cmd.indexOf('cd ') === 0) {
+        var dest = parts[1];
+        if (dest === '..' || dest === '~') { cwd = '~'; return; }
+        var next = cwd === '~' ? '~/' + dest.replace(/\/$/, '') : cwd + '/' + dest.replace(/\/$/, '');
+        if (FS[next]) cwd = next; else print('cd: no such directory: ' + dest);
+        return;
+      }
+      if (cmd.indexOf('cat ') === 0) {
+        var f = parts[1];
+        var files = FS[cwd].files;
+        if (files[f]) print(files[f]);
+        else if (files[f + '.txt']) print(files[f + '.txt']);
+        else print('cat: no such file: ' + f);
+        return;
+      }
+      if (cmd === 'reset') {
+        try { localStorage.removeItem('bekaluos-layout'); } catch(e) {}
+        print('Desktop layout forgotten — the next visit starts fresh.');
+        return;
+      }
       if (cmd === 'github') { window.open('https://github.com/amlakbekaluachule', '_blank', 'noopener'); print('Opening GitHub…'); return; }
       if (cmd.indexOf('open ') === 0) {
         var target = cmd.slice(5).replace(/\s+/g, '');
@@ -1003,9 +1120,278 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
         return;
       }
       print(REPLIES[cmd] || ('Unknown command: ' + cmd + ' — type help.'));
+    }
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!hist.length) return;
+        hIdx = e.key === 'ArrowUp' ? Math.max(0, hIdx < 0 ? hist.length - 1 : hIdx - 1)
+                                   : Math.min(hist.length - 1, hIdx + 1);
+        input.value = hist[hIdx] || '';
+        return;
+      }
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        var word = input.value.trim().toLowerCase();
+        if (!word || /\s/.test(word)) return;
+        var pool = Object.keys(REPLIES).concat(Object.keys(APPS), Object.keys(FS[cwd].files), FS[cwd].dirs);
+        var matches = pool.filter(function(c){ return c.indexOf(word) === 0 && c !== word; });
+        if (matches.length === 1) input.value = matches[0];
+        else if (matches.length > 1) print(matches.join('   '));
+        return;
+      }
+      if (e.key !== 'Enter') return;
+      var raw = input.value; input.value = '';
+      print('➜ ' + cwd + ' ' + raw);
+      if (raw.trim()) { hist.push(raw); hIdx = -1; }
+      run(raw);
     });
     setTimeout(function(){ input.focus(); }, 60);
   }
+
+  /* -------- Desktop layout persistence -------- */
+  function saveLayout(){
+    try {
+      var items = Object.keys(openWins).filter(function(k){ return k.indexOf('demo-') !== 0; }).map(function(k){
+        var el = openWins[k].el;
+        return { id: k, x: el.offsetLeft, y: el.offsetTop, w: el.clientWidth, h: el.clientHeight, hidden: el.style.display === 'none' };
+      });
+      localStorage.setItem('bekaluos-layout', JSON.stringify(items));
+    } catch(e) {}
+  }
+  function restoreLayout(){
+    var items = null;
+    try { items = JSON.parse(localStorage.getItem('bekaluos-layout') || 'null'); } catch(e) {}
+    if (!items || !items.length) return false;
+    var restored = false;
+    items.forEach(function(it){
+      if (APPS[it.id] && !openWins[it.id]) {
+        openApp(it.id, null, it);
+        if (it.hidden && openWins[it.id]) openWins[it.id].el.style.display = 'none';
+        restored = true;
+      }
+    });
+    return restored;
+  }
+
+  /* -------- Activity Monitor -------- */
+  function startMonitor(body, id){
+    var chartsEl = body.querySelector('#monCharts'), procsEl = body.querySelector('#monProcs'), upEl = body.querySelector('#monUp');
+    var started = Date.now();
+    var series = { CPU: [], MEM: [], NET: [] };
+    var colors = { CPU: '#ff453a', MEM: '#bf5af2', NET: '#0a84ff' };
+    var labels = { CPU: 'CPU', MEM: 'Memory', NET: 'Network' };
+    var canvases = {};
+    Object.keys(series).forEach(function(k){
+      var wrap = document.createElement('div'); wrap.className = 'mon-chart';
+      wrap.innerHTML = '<label>' + labels[k] + '<span data-v></span></label><canvas width="460" height="44"></canvas>';
+      chartsEl.appendChild(wrap);
+      canvases[k] = { cv: wrap.querySelector('canvas'), v: wrap.querySelector('[data-v]') };
+      for (var i = 0; i < 60; i++) series[k].push(4 + Math.random() * 4);
+    });
+    function appLoad(k){
+      if (k === 'playground') return 34 + Math.random() * 10;
+      if (k.indexOf('demo-') === 0) return 12 + Math.random() * 6;
+      if (k === 'terminal') return 3 + Math.random() * 2;
+      if (k === 'monitor') return 2 + Math.random();
+      if (k === 'snake') return 5 + Math.random() * 3;
+      if (k === 'github') return 6 + Math.random() * 4;
+      return 4 + Math.random() * 4;
+    }
+    function draw(k){
+      var c = canvases[k], ctx = c.cv.getContext('2d'), data = series[k], W = c.cv.width, H = c.cv.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.beginPath();
+      data.forEach(function(v, i){
+        var x = i / (data.length - 1) * W, y = H - 3 - (Math.min(100, v) / 100) * (H - 6);
+        if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+      });
+      ctx.strokeStyle = colors[k]; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+      ctx.fillStyle = colors[k] + '2e'; ctx.fill();
+      var last = data[data.length - 1];
+      c.v.textContent = k === 'CPU' ? last.toFixed(0) + '%' : (k === 'MEM' ? (last / 100 * 16).toFixed(1) + ' / 16 GB' : (last * 1.4).toFixed(1) + ' Mb/s');
+    }
+    function tick(){
+      var keys = Object.keys(openWins);
+      var loads = {};
+      keys.forEach(function(k){ loads[k] = appLoad(k); });
+      var cpu = Math.min(97, 6 + keys.reduce(function(a, k){ return a + loads[k]; }, 0) + Math.random() * 4);
+      var mem = Math.min(92, 18 + keys.length * 7 + Math.random() * 3);
+      var net = Math.max(1, (keys.some(function(k){ return k.indexOf('demo-') === 0 || k === 'github'; }) ? 26 : 5) + Math.random() * 9);
+      series.CPU.push(cpu); series.MEM.push(mem); series.NET.push(net);
+      Object.keys(series).forEach(function(k){ series[k].shift(); draw(k); });
+      procsEl.innerHTML = keys.map(function(k){
+        var name = (APPS[k] || APPS.demo).name;
+        var m = (k === 'playground' ? 412 : 60 + Math.random() * 160).toFixed(0);
+        return '<tr><td>' + name + '</td><td class="r">' + loads[k].toFixed(1) + '</td><td class="r">' + m + ' MB</td></tr>';
+      }).join('') || '<tr><td colspan="3">No processes</td></tr>';
+      var up = Math.floor((Date.now() - started) / 1000);
+      upEl.textContent = 'Monitor uptime ' + Math.floor(up / 60) + 'm ' + (up % 60) + 's · ' + keys.length + ' processes · load is modelled from the open windows';
+    }
+    tick();
+    var timer = setInterval(tick, 700);
+    window.__stops[id] = function(){ clearInterval(timer); };
+  }
+
+  /* -------- GitHub Live -------- */
+  function startGitHub(body){
+    var host = body.querySelector('#ghBody');
+    var PIN = ['shockwave','tensorforge','raftlab','homologylab','SafePay','intellicode__hub','scholarbot','MeetSync'];
+    Promise.all([
+      fetch('https://api.github.com/users/amlakbekaluachule').then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('gh')); }),
+      fetch('https://api.github.com/users/amlakbekaluachule/repos?per_page=100&sort=updated').then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('gh')); })
+    ]).then(function(res){
+      var user = res[0], repos = res[1];
+      var stars = repos.reduce(function(a, r){ return a + r.stargazers_count; }, 0);
+      var head = '<div class="gh-head"><div><b>' + repos.length + '</b><span>public repos</span></div><div><b>' + user.followers + '</b><span>followers</span></div><div><b>' + stars + '</b><span>stars earned</span></div><div><b>Silver</b><span>Pull Shark tier</span></div></div>';
+      var sorted = repos.slice().sort(function(a, b){
+        var pa = PIN.indexOf(a.name), pb = PIN.indexOf(b.name);
+        if (pa > -1 || pb > -1) return (pa === -1 ? 99 : pa) - (pb === -1 ? 99 : pb);
+        return new Date(b.updated_at) - new Date(a.updated_at);
+      });
+      var rows = sorted.slice(0, 12).map(function(r){
+        return '<div class="gh-repo"><a href="' + r.html_url + '" target="_blank" rel="noopener">' + r.name + '</a><span class="lang">' + (r.language || '') + '</span><span class="meta">★ ' + r.stargazers_count + ' · forks ' + r.forks_count + ' · ' + new Date(r.updated_at).toLocaleDateString('en-US', {month:'short', day:'numeric'}) + '</span></div>';
+      }).join('');
+      host.innerHTML = head + rows + '<p style="margin-top:10px"><a href="https://github.com/amlakbekaluachule" target="_blank" rel="noopener">github.com/amlakbekaluachule</a></p>';
+    }).catch(function(){
+      host.innerHTML = '<p>Could not reach the GitHub API (offline or rate-limited). The profile itself is at <a href="https://github.com/amlakbekaluachule" target="_blank" rel="noopener">github.com/amlakbekaluachule</a>.</p>';
+    });
+  }
+
+  /* -------- Snake -------- */
+  function startSnake(body, id){
+    var cv = body.querySelector('#snakeCanvas'), ctx = cv.getContext('2d');
+    var scoreEl = body.querySelector('#snakeScore'), startBtn = body.querySelector('#snakeStart');
+    var N = 20, CELL = cv.width / N;
+    var snake = [], dir = {x: 1, y: 0}, nextDir = dir, food = {x: 14, y: 10}, score = 0, timer = null, alive = false;
+    var best = 0; try { best = parseInt(localStorage.getItem('bekaluos-snake-best') || '0', 10) || 0; } catch(e) {}
+    function placeFood(){
+      do { food = { x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N) }; }
+      while (snake.some(function(p){ return p.x === food.x && p.y === food.y; }));
+    }
+    function draw(){
+      ctx.fillStyle = '#0c1a12'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = '#ff453a'; ctx.fillRect(food.x * CELL + 2, food.y * CELL + 2, CELL - 4, CELL - 4);
+      snake.forEach(function(p, i){
+        ctx.fillStyle = i === 0 ? '#30d158' : '#248a3d';
+        ctx.fillRect(p.x * CELL + 1, p.y * CELL + 1, CELL - 2, CELL - 2);
+      });
+    }
+    function label(msg){ scoreEl.textContent = 'Score ' + score + ' · Best ' + best + (msg ? ' · ' + msg : ''); }
+    function reset(){
+      snake = [{x: 9, y: 10}, {x: 8, y: 10}, {x: 7, y: 10}];
+      dir = {x: 1, y: 0}; nextDir = dir; score = 0; alive = true;
+      placeFood(); draw(); label();
+    }
+    function step(){
+      dir = nextDir;
+      var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+      if (head.x < 0 || head.y < 0 || head.x >= N || head.y >= N || snake.some(function(p){ return p.x === head.x && p.y === head.y; })) {
+        alive = false;
+        if (timer) { clearInterval(timer); timer = null; }
+        startBtn.textContent = 'Restart';
+        if (score > best) { best = score; try { localStorage.setItem('bekaluos-snake-best', String(best)); } catch(e) {} }
+        label('Game over — press Restart');
+        return;
+      }
+      snake.unshift(head);
+      if (head.x === food.x && head.y === food.y) { score += 10; placeFood(); } else snake.pop();
+      draw(); label();
+    }
+    function setDir(x, y){ if (alive && (dir.x !== -x || dir.y !== -y)) nextDir = {x: x, y: y}; }
+    startBtn.addEventListener('click', function(){
+      reset();
+      if (timer) clearInterval(timer);
+      timer = setInterval(step, 115);
+      startBtn.textContent = 'Restart';
+    });
+    body.querySelectorAll('.snake-dpad button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var d = b.getAttribute('data-dir');
+        if (d === 'up') setDir(0, -1); else if (d === 'down') setDir(0, 1);
+        else if (d === 'left') setDir(-1, 0); else setDir(1, 0);
+      });
+    });
+    function onKey(e){
+      if (focusedId !== id || !openWins[id]) return;
+      var map = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
+      var hit = map[e.key.toLowerCase()];
+      if (hit) { e.preventDefault(); setDir(hit[0], hit[1]); }
+    }
+    document.addEventListener('keydown', onKey);
+    reset(); alive = false; label('Press Start');
+    window.__stops[id] = function(){ if (timer) clearInterval(timer); document.removeEventListener('keydown', onKey); };
+  }
+
+  /* -------- Menu-bar clock popover: calendar, two time zones, accent -------- */
+  (function(){
+    var pop = document.createElement('div');
+    pop.className = 'os-pop'; pop.id = 'osClockPop';
+    screen.appendChild(pop);
+    var ACCENTS = [['#0066cc', 'Blue'], ['#bf5af2', 'Purple'], ['#ff6482', 'Pink'], ['#30d158', 'Green'], ['#ff9f0a', 'Orange']];
+    function applyAccent(hex){
+      document.documentElement.style.setProperty('--accent', hex);
+      try { localStorage.setItem('bekaluos-accent', hex); } catch(e) {}
+    }
+    var savedAccent = null;
+    try { savedAccent = localStorage.getItem('bekaluos-accent'); } catch(e) {}
+    if (savedAccent) applyAccent(savedAccent);
+    function render(){
+      var now = new Date();
+      var y = now.getFullYear(), mo = now.getMonth();
+      var first = new Date(y, mo, 1).getDay(), days = new Date(y, mo + 1, 0).getDate();
+      var cells = ['Su','Mo','Tu','We','Th','Fr','Sa'].map(function(d){ return '<b>' + d + '</b>'; }).join('');
+      for (var i = 0; i < first; i++) cells += '<span></span>';
+      for (var d = 1; d <= days; d++) cells += '<span class="' + (d === now.getDate() ? 'today' : '') + '">' + d + '</span>';
+      var ny = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      var aa = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Africa/Addis_Ababa' });
+      var dots = ACCENTS.map(function(a){ return '<button data-accent="' + a[0] + '" title="' + a[1] + '" aria-label="Accent ' + a[1] + '" style="width:18px;height:18px;border-radius:50%;border:2px solid var(--hairline);background:' + a[0] + ';cursor:pointer;padding:0"></button>'; }).join(' ');
+      pop.innerHTML = '<h5>' + now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) + '</h5><div class="cal">' + cells + '</div>' +
+        '<div class="tz"><span>New York</span><b>' + ny + '</b></div>' +
+        '<div class="tz"><span>Addis Ababa</span><b>' + aa + '</b></div>' +
+        '<div class="tz"><span>Accent</span><span>' + dots + '</span></div>';
+      pop.querySelectorAll('[data-accent]').forEach(function(b){
+        b.addEventListener('click', function(ev){ ev.stopPropagation(); applyAccent(b.getAttribute('data-accent')); });
+      });
+    }
+    clock.addEventListener('click', function(e){ e.stopPropagation(); render(); pop.classList.toggle('on'); });
+    document.addEventListener('click', function(e){ if (pop.classList.contains('on') && !pop.contains(e.target)) pop.classList.remove('on'); });
+    setInterval(function(){ if (pop.classList.contains('on')) render(); }, 20000);
+  })();
+
+  /* -------- Desktop right-click menu -------- */
+  (function(){
+    var menu = document.createElement('div');
+    menu.className = 'os-pop'; menu.id = 'osCtxMenu'; menu.style.width = '210px';
+    screen.appendChild(menu);
+    function hide(){ menu.classList.remove('on'); }
+    function item(label, fn){
+      var b = document.createElement('button');
+      b.textContent = label;
+      b.style.cssText = 'display:block;width:100%;text-align:left;background:none;border:none;padding:7px 8px;font:inherit;font-size:13.5px;color:var(--text);cursor:pointer;border-radius:8px';
+      b.addEventListener('mouseenter', function(){ b.style.background = 'var(--bg-alt)'; });
+      b.addEventListener('mouseleave', function(){ b.style.background = 'none'; });
+      b.addEventListener('click', function(){ hide(); fn(); });
+      menu.appendChild(b);
+    }
+    item('About This Portfolio', function(){ openApp('about'); });
+    item('Open Terminal', function(){ openApp('terminal'); });
+    item('Activity Monitor', function(){ openApp('monitor'); });
+    item('GitHub Live', function(){ openApp('github'); });
+    item('Play Snake', function(){ openApp('snake'); });
+    item('Reset Desktop Layout', function(){ try { localStorage.removeItem('bekaluos-layout'); } catch(e) {} Object.keys(openWins).forEach(function(k){ closeWin(k); }); openApp('about'); });
+    desktop.addEventListener('contextmenu', function(e){
+      if (e.target !== desktop) return;
+      e.preventDefault();
+      var r = screen.getBoundingClientRect();
+      menu.style.left = Math.min(e.clientX - r.left, r.width - 220) + 'px';
+      menu.style.top = (e.clientY - r.top) + 'px';
+      menu.style.right = 'auto';
+      menu.classList.add('on');
+    });
+    document.addEventListener('click', function(e){ if (!menu.contains(e.target)) hide(); });
+  })();
 
   /* -------- NN Playground: a real MLP learning a spiral, live -------- */
   function startNN(body){
@@ -1088,8 +1474,8 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     window.__nnStop = function(){ running = false; if (raf) cancelAnimationFrame(raf); };
   }
 
-  // Welcome window on first view.
-  setTimeout(function(){ openApp('about'); }, reduced ? 0 : 400);
+  // Restore the saved desktop, or welcome with About on first view.
+  setTimeout(function(){ if (!restoreLayout()) openApp('about'); }, reduced ? 0 : 400);
 })();
 </script>
 
