@@ -105,7 +105,7 @@ html[data-theme="dark"] .os-icon .lb{color:#f5f5f7;text-shadow:0 1px 6px rgba(0,
 .os-dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 10px;border-radius:20px;background:rgba(251,251,253,.66);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid rgba(0,0,0,.08);z-index:60}
 html[data-theme="dark"] .os-dock{background:rgba(30,30,32,.66);border-color:rgba(255,255,255,.1)}
 .os-dock button{width:46px;height:46px;border-radius:12px;border:none;cursor:pointer;color:#fff;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;position:relative;transition:transform .15s;letter-spacing:-.02em}
-.os-dock button:hover{transform:translateY(-6px) scale(1.08)}
+
 .os-dock button .dot{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--text);opacity:0}
 .os-dock button.running .dot{opacity:.75}
 .os-term{background:#1d1d1f;color:#f5f5f7;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;height:100%;display:flex;flex-direction:column;padding:14px 16px}
@@ -118,6 +118,31 @@ html[data-theme="dark"] .os-dock{background:rgba(30,30,32,.66);border-color:rgba
 .os-nn-controls button{border:1px solid var(--hairline);background:var(--surface);color:var(--text);border-radius:980px;padding:6px 14px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
 .os-nn-controls span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .os-desktop.anim .os-win{transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}
+.os-icon{touch-action:none}
+.cc-btn{border:1px solid var(--hairline);background:var(--surface);color:var(--text);border-radius:980px;padding:4px 12px;font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit}
+.os-launch{position:absolute;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;padding:44px 30px;background:rgba(20,22,28,.45);backdrop-filter:saturate(160%) blur(22px);-webkit-backdrop-filter:saturate(160%) blur(22px)}
+.os-launch.on{display:flex}
+.os-launch input{width:min(420px,80%);padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:15px;outline:none;text-align:center}
+.os-launch input::placeholder{color:rgba(255,255,255,.65)}
+.os-launch-grid{display:flex;flex-wrap:wrap;gap:20px 26px;justify-content:center;margin-top:30px;max-width:760px;overflow-y:auto}
+.os-launch-app{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;cursor:pointer;font-family:inherit;width:92px;padding:4px 2px}
+.os-launch-app .ic{width:56px;height:56px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:800;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.os-launch-app span:last-child{font-size:12px;font-weight:600;color:#fff;text-align:center;line-height:1.25}
+#osWidgets{position:absolute;right:14px;top:48px;width:208px;display:flex;flex-direction:column;gap:10px;z-index:5}
+.os-widget{background:rgba(251,251,253,.8);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border:1px solid rgba(0,0,0,.07);border-radius:18px;padding:12px 14px;box-shadow:0 10px 26px rgba(0,0,0,.12);color:#1d1d1f}
+html[data-theme="dark"] .os-widget{background:rgba(30,30,34,.8);color:#f5f5f7;border-color:rgba(255,255,255,.1)}
+.os-widget .w-title{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.os-widget .w-big{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.os-widget .w-sub{font-size:12px;opacity:.75;margin-top:1px}
+.os-widget .w-date{text-align:center;font-size:12.5px;font-weight:600;margin-top:6px}
+@media(max-width:900px){#osWidgets{display:none}}
+#osToasts{position:absolute;top:44px;right:12px;z-index:95;display:flex;flex-direction:column;gap:8px;width:270px}
+.os-toast{background:rgba(251,251,253,.92);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:10px 13px;box-shadow:0 14px 34px rgba(0,0,0,.22);color:#1d1d1f;animation:toastIn .3s ease;transition:opacity .3s,transform .3s}
+html[data-theme="dark"] .os-toast{background:rgba(34,34,38,.92);color:#f5f5f7}
+.os-toast b{display:block;font-size:13px}
+.os-toast span{font-size:12.5px;opacity:.8;line-height:1.4;display:block}
+.os-toast.out{opacity:0;transform:translateX(16px)}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
 #osSaver{position:absolute;inset:0;z-index:90;display:none;background:#05070d}
 #osSaver.on{display:block}
 @keyframes winIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
@@ -948,6 +973,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     snake: [318, 14], github: [318, 118], notes: [318, 222], calc: [318, 326],
     synth: [418, 14], weather: [418, 118]
   };
+  try { var savedIcons = JSON.parse(localStorage.getItem('bekaluos-icons') || '{}'); Object.keys(savedIcons).forEach(function(k){ if (ICON_POS[k]) ICON_POS[k] = savedIcons[k]; }); } catch(e) {}
   Object.keys(ICON_POS).forEach(function(id){
     var app = APPS[id];
     var b = document.createElement('button');
@@ -955,7 +981,28 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     b.style.left = ICON_POS[id][0] + 'px';
     b.style.top = ICON_POS[id][1] + 'px';
     b.innerHTML = '<span class="ic" style="background:' + app.color + '">' + app.icon + '</span><span class="lb">' + app.name + '</span>';
-    b.addEventListener('click', function(){ openApp(id); });
+    b.addEventListener('click', function(){ if (b.dataset.moved) { delete b.dataset.moved; return; } openApp(id); });
+    b.addEventListener('pointerdown', function(e){
+      var startL = b.offsetLeft, startT = b.offsetTop;
+      var sx = e.clientX - startL, sy = e.clientY - startT, moved = false;
+      function mv(ev){
+        var nx = ev.clientX - sx, ny = ev.clientY - sy;
+        if (!moved && Math.abs(nx - startL) + Math.abs(ny - startT) < 5) return;
+        moved = true; b.dataset.moved = '1'; b.style.zIndex = 40;
+        b.style.left = Math.max(0, Math.min(desktop.clientWidth - 70, nx)) + 'px';
+        b.style.top = Math.max(0, Math.min(desktop.clientHeight - 70, ny)) + 'px';
+      }
+      function up(){
+        window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
+        b.style.zIndex = '';
+        if (moved) {
+          ICON_POS[id] = [b.offsetLeft, b.offsetTop];
+          try { localStorage.setItem('bekaluos-icons', JSON.stringify(ICON_POS)); } catch(err) {}
+          setTimeout(function(){ delete b.dataset.moved; }, 60);
+        }
+      }
+      window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+    });
     desktop.appendChild(b);
   });
   // Dock
@@ -1372,7 +1419,11 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
         alive = false;
         if (timer) { clearInterval(timer); timer = null; }
         startBtn.textContent = 'Restart';
-        if (score > best) { best = score; try { localStorage.setItem('bekaluos-snake-best', String(best)); } catch(e) {} }
+        if (score > best) {
+          best = score;
+          try { localStorage.setItem('bekaluos-snake-best', String(best)); } catch(e) {}
+          if (score > 0 && window.__notify) window.__notify('New Snake best', score + ' points — nice run.');
+        }
         label('Game over — press Restart');
         return;
       }
@@ -1415,6 +1466,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       document.documentElement.style.setProperty('--accent', hex);
       try { localStorage.setItem('bekaluos-accent', hex); } catch(e) {}
     }
+    window.__setAccent = applyAccent;
     var savedAccent = null;
     try { savedAccent = localStorage.getItem('bekaluos-accent'); } catch(e) {}
     if (savedAccent) applyAccent(savedAccent);
@@ -1436,7 +1488,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
         b.addEventListener('click', function(ev){ ev.stopPropagation(); applyAccent(b.getAttribute('data-accent')); });
       });
     }
-    clock.addEventListener('click', function(e){ e.stopPropagation(); render(); pop.classList.toggle('on'); });
+    clock.addEventListener('click', function(e){ e.stopPropagation(); var cc = document.getElementById('osCC'); if (cc) cc.classList.remove('on'); render(); pop.classList.toggle('on'); });
     document.addEventListener('click', function(e){ if (pop.classList.contains('on') && !pop.contains(e.target)) pop.classList.remove('on'); });
     setInterval(function(){ if (pop.classList.contains('on')) render(); }, 20000);
   })();
@@ -1725,6 +1777,195 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     arm();
   })();
 
+  /* -------- Toasts -------- */
+  window.__notify = function(title, body){
+    var host = document.getElementById('osToasts');
+    if (!host) { host = document.createElement('div'); host.id = 'osToasts'; screen.appendChild(host); }
+    var t = document.createElement('div');
+    t.className = 'os-toast';
+    t.innerHTML = '<b></b><span></span>';
+    t.querySelector('b').textContent = title;
+    t.querySelector('span').textContent = body;
+    host.appendChild(t);
+    setTimeout(function(){ t.classList.add('out'); setTimeout(function(){ t.remove(); }, 350); }, 4200);
+  };
+
+  /* -------- Desktop widgets: analog clock, live weather, live GitHub -------- */
+  (function(){
+    var wrap = document.createElement('div');
+    wrap.id = 'osWidgets';
+    screen.appendChild(wrap);
+    function card(html){
+      var d = document.createElement('div');
+      d.className = 'os-widget'; d.innerHTML = html;
+      wrap.appendChild(d); return d;
+    }
+    var clockCard = card('<canvas id="wClock" width="120" height="120" style="display:block;margin:0 auto"></canvas><div class="w-date" id="wDate"></div>');
+    var wxCard = card('<div class="w-title">Weather · New York</div><div class="w-big" id="wWx">Loading…</div><div class="w-sub" id="wWxSub"></div>');
+    var ghCard = card('<div class="w-title">GitHub</div><div class="w-big" id="wGh">Loading…</div><div class="w-sub" id="wGhSub"></div>');
+    card('<div class="w-title">At a glance</div><div class="w-big">1,589 tests</div><div class="w-sub">8 systems · 18 apps · all suites green</div>');
+    wxCard.style.cursor = 'pointer'; ghCard.style.cursor = 'pointer';
+    wxCard.addEventListener('click', function(){ openApp('weather'); });
+    ghCard.addEventListener('click', function(){ openApp('github'); });
+    var savedW = null; try { savedW = localStorage.getItem('bekaluos-widgets'); } catch(e) {}
+    if (savedW === '0') wrap.style.display = 'none';
+    var cv = clockCard.querySelector('#wClock'), cx = cv.getContext('2d'), dateEl = clockCard.querySelector('#wDate');
+    function hand(angle, len, wdt, color){
+      cx.strokeStyle = color; cx.lineWidth = wdt;
+      cx.beginPath(); cx.moveTo(60, 60);
+      cx.lineTo(60 + Math.cos(angle - Math.PI / 2) * len, 60 + Math.sin(angle - Math.PI / 2) * len);
+      cx.stroke();
+    }
+    function tick(){
+      var d = new Date();
+      cx.clearRect(0, 0, 120, 120);
+      cx.strokeStyle = '#8e8e93'; cx.lineWidth = 2;
+      cx.beginPath(); cx.arc(60, 60, 55, 0, 6.29); cx.stroke();
+      for (var i = 0; i < 12; i++) {
+        var a = i * Math.PI / 6;
+        cx.beginPath();
+        cx.moveTo(60 + Math.cos(a) * 48, 60 + Math.sin(a) * 48);
+        cx.lineTo(60 + Math.cos(a) * 52, 60 + Math.sin(a) * 52);
+        cx.stroke();
+      }
+      hand((d.getHours() % 12 + d.getMinutes() / 60) * Math.PI / 6, 30, 4, '#1d1d1f');
+      hand((d.getMinutes() + d.getSeconds() / 60) * Math.PI / 30, 44, 2.5, '#1d1d1f');
+      hand(d.getSeconds() * Math.PI / 30, 48, 1, '#ff453a');
+      dateEl.textContent = d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+    }
+    tick(); setInterval(tick, 1000);
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=40.8075&longitude=-73.9626&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto')
+      .then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('wx')); })
+      .then(function(d){
+        var t = document.getElementById('wWx'), sub = document.getElementById('wWxSub');
+        if (t) t.textContent = Math.round(d.current.temperature_2m) + '°C in New York';
+        if (sub) sub.textContent = 'H ' + Math.round(d.daily.temperature_2m_max[0]) + '° · L ' + Math.round(d.daily.temperature_2m_min[0]) + '° · live';
+      }).catch(function(){ var t = document.getElementById('wWx'); if (t) t.textContent = 'Offline'; });
+    fetch('https://api.github.com/users/amlakbekaluachule/repos?per_page=100')
+      .then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('gh')); })
+      .then(function(repos){
+        var stars = repos.reduce(function(a, r){ return a + r.stargazers_count; }, 0);
+        var t = document.getElementById('wGh'), sub = document.getElementById('wGhSub');
+        if (t) t.textContent = repos.length + ' public repos';
+        if (sub) sub.textContent = stars + ' stars · Pull Shark Silver · live';
+      }).catch(function(){ var t = document.getElementById('wGh'); if (t) t.textContent = 'Offline'; });
+  })();
+
+  /* -------- Launchpad + Control Center -------- */
+  (function(){
+    var mb = screen.querySelector('.os-menubar');
+    var lpBtn = document.createElement('span');
+    lpBtn.className = 'os-item'; lpBtn.id = 'osLaunchBtn'; lpBtn.textContent = 'Launchpad'; lpBtn.style.cursor = 'pointer';
+    mb.appendChild(lpBtn);
+    var ccBtn = document.createElement('span');
+    ccBtn.className = 'os-item'; ccBtn.id = 'osCCBtn'; ccBtn.textContent = 'Control Center'; ccBtn.style.cursor = 'pointer';
+    mb.appendChild(ccBtn);
+
+    var overlay = document.createElement('div');
+    overlay.className = 'os-launch'; overlay.id = 'osLaunch';
+    overlay.innerHTML = '<input type="text" placeholder="Search apps" aria-label="Search apps"><div class="os-launch-grid"></div>';
+    screen.appendChild(overlay);
+    var grid = overlay.querySelector('.os-launch-grid'), search = overlay.querySelector('input');
+    function renderLaunch(q){
+      grid.innerHTML = '';
+      Object.keys(APPS).filter(function(id){
+        return id !== 'demo' && APPS[id].name.toLowerCase().indexOf((q || '').toLowerCase()) > -1;
+      }).forEach(function(id){
+        var app = APPS[id];
+        var b = document.createElement('button');
+        b.className = 'os-launch-app'; b.type = 'button';
+        b.innerHTML = '<span class="ic" style="background:' + app.color + '">' + app.icon + '</span><span>' + app.name + '</span>';
+        b.addEventListener('click', function(){ hideLaunch(); openApp(id); });
+        grid.appendChild(b);
+      });
+    }
+    function showLaunch(){ renderLaunch(''); search.value = ''; overlay.classList.add('on'); setTimeout(function(){ search.focus(); }, 40); }
+    function hideLaunch(){ overlay.classList.remove('on'); }
+    lpBtn.addEventListener('click', showLaunch);
+    search.addEventListener('input', function(){ renderLaunch(search.value); });
+    overlay.addEventListener('click', function(e){ if (e.target === overlay) hideLaunch(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') hideLaunch(); });
+
+    var panel = document.createElement('div');
+    panel.className = 'os-pop'; panel.id = 'osCC'; panel.style.width = '284px';
+    screen.appendChild(panel);
+    panel.innerHTML = '<h5>Control Center</h5>' +
+      '<div class="tz"><span>Brightness</span><input type="range" id="ccBright" min="45" max="100" value="100" style="width:128px"></div>' +
+      '<div class="tz"><span>Wallpaper</span><span id="ccWalls"></span></div>' +
+      '<div class="tz"><span>Widgets</span><button id="ccWidgets" type="button" class="cc-btn">Hide widgets</button></div>' +
+      '<div class="tz"><span>Appearance</span><button id="ccTheme" type="button" class="cc-btn">Toggle theme</button></div>' +
+      '<div class="tz"><span>Mission Control</span><button id="ccExpose" type="button" class="cc-btn">Show</button></div>' +
+      '<div class="tz"><span>Screensaver</span><button id="ccSaver" type="button" class="cc-btn">Start</button></div>';
+    var WALLS = [
+      ['Default', ''],
+      ['Aurora', 'linear-gradient(150deg,#2b1055 0%,#7597de 55%,#0a84ff 100%)'],
+      ['Sunset', 'linear-gradient(150deg,#ff9a56 0%,#ff6482 55%,#7d3c98 100%)'],
+      ['Forest', 'linear-gradient(150deg,#134e5e 0%,#71b280 60%,#d9e8c9 100%)'],
+      ['Ocean', 'linear-gradient(150deg,#0f2027 0%,#2c5364 55%,#64d2ff 100%)'],
+      ['Graphite', 'linear-gradient(150deg,#232526 0%,#414345 100%)']
+    ];
+    function setWall(css){
+      screen.style.background = css || '';
+      try { localStorage.setItem('bekaluos-wall', css); } catch(e) {}
+    }
+    var wallsEl = panel.querySelector('#ccWalls');
+    WALLS.forEach(function(w){
+      var b = document.createElement('button');
+      b.type = 'button'; b.title = w[0]; b.setAttribute('aria-label', 'Wallpaper ' + w[0]);
+      b.style.cssText = 'width:22px;height:22px;border-radius:7px;border:2px solid var(--hairline);margin-left:4px;cursor:pointer;padding:0;background:' + (w[1] || 'linear-gradient(160deg,#e9eef5,#f7f7f9)');
+      b.addEventListener('click', function(){ setWall(w[1]); });
+      wallsEl.appendChild(b);
+    });
+    var savedWall = null; try { savedWall = localStorage.getItem('bekaluos-wall'); } catch(e) {}
+    if (savedWall) setWall(savedWall);
+    var bright = panel.querySelector('#ccBright');
+    function applyBright(v){ screen.style.filter = v >= 100 ? '' : 'brightness(' + v + '%)'; }
+    var savedBright = null; try { savedBright = localStorage.getItem('bekaluos-bright'); } catch(e) {}
+    if (savedBright) { bright.value = savedBright; applyBright(parseInt(savedBright, 10)); }
+    bright.addEventListener('input', function(){
+      applyBright(parseInt(bright.value, 10));
+      try { localStorage.setItem('bekaluos-bright', bright.value); } catch(e) {}
+    });
+    var wBtn = panel.querySelector('#ccWidgets');
+    wBtn.addEventListener('click', function(){
+      var w = document.getElementById('osWidgets');
+      if (!w) return;
+      var show = w.style.display === 'none';
+      w.style.display = show ? '' : 'none';
+      wBtn.textContent = show ? 'Hide widgets' : 'Show widgets';
+      try { localStorage.setItem('bekaluos-widgets', show ? '1' : '0'); } catch(e) {}
+    });
+    panel.querySelector('#ccTheme').addEventListener('click', function(){
+      var t = document.getElementById('themeToggle');
+      if (t) t.click();
+    });
+    panel.querySelector('#ccExpose').addEventListener('click', function(){ panel.classList.remove('on'); toggleExpose(); });
+    panel.querySelector('#ccSaver').addEventListener('click', function(){ panel.classList.remove('on'); if (window.__saverStart) window.__saverStart(); });
+    ccBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var clk = document.getElementById('osClockPop');
+      if (clk) clk.classList.remove('on');
+      panel.classList.toggle('on');
+    });
+    document.addEventListener('click', function(e){ if (panel.classList.contains('on') && !panel.contains(e.target)) panel.classList.remove('on'); });
+  })();
+
+  /* -------- Dock magnification (fisheye) -------- */
+  (function(){
+    var btns = Array.prototype.slice.call(dock.children);
+    dock.addEventListener('pointermove', function(e){
+      btns.forEach(function(b){
+        var r = b.getBoundingClientRect();
+        var dist = Math.abs(e.clientX - (r.left + r.width / 2));
+        var scale = 1 + 0.55 * Math.max(0, 1 - dist / 115);
+        b.style.transform = 'translateY(' + (-(scale - 1) * 16).toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+      });
+    });
+    dock.addEventListener('pointerleave', function(){
+      btns.forEach(function(b){ b.style.transform = ''; });
+    });
+  })();
+
   /* -------- Mission Control: exposé all windows -------- */
   var exposeOn = false, exposeSaved = null;
   function restoreExpose(){
@@ -1845,7 +2086,12 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
   }
 
   // Restore the saved desktop, or welcome with About on first view.
-  setTimeout(function(){ if (!restoreLayout()) openApp('about'); }, reduced ? 0 : 400);
+  setTimeout(function(){
+    var restored = restoreLayout();
+    if (!restored) openApp('about');
+    if (window.__notify) window.__notify(restored ? 'Welcome back' : 'Welcome to BekaluOS',
+      restored ? 'Your desktop was restored as you left it.' : 'Drag windows and icons, try Mission Control or Launchpad — or press ⌘K.');
+  }, reduced ? 0 : 400);
 })();
 </script>
 
