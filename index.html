@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amlakbekalu Achule — Computer Science &amp; Applied Mathematics, Columbia</title>
 <meta name="description" content="Amlakbekalu Achule — Columbia CS + Applied Math '28, C.P. Davis Scholar. Quantitative research, distributed systems, and machine learning built from scratch: SEC-filing stress tests, second-order autodiff, Raft consensus with joint membership changes, persistent homology.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amlakbekalu Achule — Computer Science &amp; Applied Mathematics, Columbia">
+<meta property="og:description" content="BekaluOS: a working desktop in the browser, plus eight from-scratch systems — SEC-filing stress tests, second-order autodiff, Raft consensus, persistent homology — 1,589 tests, all live.">
+<meta property="og:url" content="https://amlakbekaluachule.github.io/portfolio/">
+<meta property="og:image" content="https://github.com/amlakbekaluachule.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Amlakbekalu Achule — Columbia CS + Applied Math">
+<meta name="twitter:description" content="BekaluOS portfolio: eight from-scratch systems, 1,589 tests, live demos.">
+<meta name="theme-color" content="#f5f5f7">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Amlakbekalu Achule","url":"https://amlakbekaluachule.github.io/portfolio/","sameAs":["https://github.com/amlakbekaluachule","https://linkedin.com/in/amlakbekaluachule"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Columbia University"},"jobTitle":"Computer Science & Applied Mathematics student"}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d1d1f'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23fff' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -143,6 +155,15 @@ html[data-theme="dark"] .os-toast{background:rgba(34,34,38,.92);color:#f5f5f7}
 .os-toast span{font-size:12.5px;opacity:.8;line-height:1.4;display:block}
 .os-toast.out{opacity:0;transform:translateX(16px)}
 @keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@media print{
+  .site-head,#progress,#paletteOverlay,#themeToggle,#menuBtn,#boot,.os-wrap,#osToasts{display:none !important}
+  body{background:#fff !important}
+  .reveal{opacity:1 !important;transform:none !important}
+  section{page-break-inside:avoid}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
 #osSaver{position:absolute;inset:0;z-index:90;display:none;background:#05070d}
 #osSaver.on{display:block}
 @keyframes winIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
@@ -852,16 +873,24 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
   });
   document.getElementById('terminal').addEventListener('click', function(){ termInput.focus(); });
 
-  /* ---------------- Live GitHub stars ---------------- */
-  fetch('https://api.github.com/users/amlakbekaluachule/repos?per_page=100')
+  /* ---------------- Live GitHub stars (session-cached: the API allows
+       ~60 unauthenticated requests/hour per IP) ---------------- */
+  function renderStars(repos){
+    var byName = {};
+    repos.forEach(function(repo){ byName[repo.name] = repo.stargazers_count; });
+    document.querySelectorAll('.card-star').forEach(function(el){
+      var n = byName[el.getAttribute('data-repo')];
+      if (typeof n === 'number' && n > 0) el.textContent = '★ ' + n + (n === 1 ? ' star' : ' stars');
+    });
+  }
+  var starCache = null;
+  try { starCache = JSON.parse(sessionStorage.getItem('apicache:stars') || 'null'); } catch(e) {}
+  if (starCache && (Date.now() - starCache.t) < 300000) renderStars(starCache.d);
+  else fetch('https://api.github.com/users/amlakbekaluachule/repos?per_page=100')
     .then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('github')); })
     .then(function(repos){
-      var byName = {};
-      repos.forEach(function(repo){ byName[repo.name] = repo.stargazers_count; });
-      document.querySelectorAll('.card-star').forEach(function(el){
-        var n = byName[el.getAttribute('data-repo')];
-        if (typeof n === 'number' && n > 0) el.textContent = '★ ' + n + (n === 1 ? ' star' : ' stars');
-      });
+      try { sessionStorage.setItem('apicache:stars', JSON.stringify({ t: Date.now(), d: repos })); } catch(e) {}
+      renderStars(repos);
     })
     .catch(function(){ /* offline or rate-limited: leave the counts blank */ });
 })();
@@ -1064,6 +1093,8 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     }
     win.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;z-index:' + (++zTop);
     var title = demoUrl ? APPS.demo.name + ' — ' + baseName : app.name;
+    win.setAttribute('role', 'dialog');
+    win.setAttribute('aria-label', title);
     win.innerHTML = '<div class="os-titlebar"><button class="tl close" aria-label="Close"></button><button class="tl min" aria-label="Minimize"></button><button class="tl max" aria-label="Maximize"></button><span class="tt">' + title + '</span></div>' +
       '<div class="os-body"></div><div class="os-resize"></div>';
     var body = win.querySelector('.os-body');
@@ -1364,13 +1395,28 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     window.__stops[id] = function(){ clearInterval(timer); };
   }
 
+  /* Session-cached JSON fetch (5 min): the GitHub API allows ~60
+     unauthenticated requests/hour per IP; the OS used to spend several
+     per visit between the widget, the app, and reopened windows. */
+  function apiJson(url, ttl){
+    var key = 'apicache:' + url;
+    try {
+      var hit = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (hit && (Date.now() - hit.t) < (ttl || 300000)) return Promise.resolve(hit.d);
+    } catch(e) {}
+    return fetch(url).then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)); }).then(function(d){
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: d })); } catch(e) {}
+      return d;
+    });
+  }
+
   /* -------- GitHub Live -------- */
   function startGitHub(body){
     var host = body.querySelector('#ghBody');
     var PIN = ['shockwave','tensorforge','raftlab','homologylab','SafePay','intellicode__hub','scholarbot','MeetSync'];
     Promise.all([
-      fetch('https://api.github.com/users/amlakbekaluachule').then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('gh')); }),
-      fetch('https://api.github.com/users/amlakbekaluachule/repos?per_page=100&sort=updated').then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('gh')); })
+      apiJson('https://api.github.com/users/amlakbekaluachule'),
+      apiJson('https://api.github.com/users/amlakbekaluachule/repos?per_page=100&sort=updated')
     ]).then(function(res){
       var user = res[0], repos = res[1];
       var stars = repos.reduce(function(a, r){ return a + r.stargazers_count; }, 0);
@@ -1695,14 +1741,17 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       nyc: { name: 'New York', sub: 'Columbia University · New York City', lat: 40.8075, lon: -73.9626 },
       addis: { name: 'Addis Ababa', sub: 'Ethiopia', lat: 9.0054, lon: 38.7636 }
     };
+    var reqSeq = 0;
     var WMO = { 0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast', 45: 'Fog', 48: 'Fog', 51: 'Light drizzle', 53: 'Drizzle', 55: 'Drizzle', 56: 'Freezing drizzle', 57: 'Freezing drizzle', 61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 66: 'Freezing rain', 67: 'Freezing rain', 71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 77: 'Snow grains', 80: 'Light showers', 81: 'Showers', 82: 'Violent showers', 85: 'Snow showers', 86: 'Snow showers', 95: 'Thunderstorm', 96: 'Thunderstorm + hail', 99: 'Thunderstorm + hail' };
     function render(key){
       var c = CITIES[key];
+      var my = ++reqSeq;
       host.innerHTML = '<p>Loading live weather for ' + c.name + '…</p>';
       var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon +
         '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
         '&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=auto';
-      fetch(url).then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('wx')); }).then(function(d){
+      apiJson(url).then(function(d){
+        if (my !== reqSeq) return; // a newer city was requested; drop this stale response
         var cur = d.current;
         var days = d.daily.time.map(function(t, i){
           var day = new Date(t + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' });
@@ -1714,6 +1763,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
           '<div class="wx-days">' + days + '</div>' +
           '<p style="margin-top:8px;font-size:12px">Live from Open-Meteo, fetched just now. Temperatures in °C.</p>';
       }).catch(function(){
+        if (my !== reqSeq) return;
         host.innerHTML = '<p>Could not reach the weather service (offline or blocked). Try again in a moment.</p>';
       });
     }
@@ -1836,15 +1886,13 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       dateEl.textContent = d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
     }
     tick(); setInterval(tick, 1000);
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=40.8075&longitude=-73.9626&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto')
-      .then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('wx')); })
+    apiJson('https://api.open-meteo.com/v1/forecast?latitude=40.8075&longitude=-73.9626&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto')
       .then(function(d){
         var t = document.getElementById('wWx'), sub = document.getElementById('wWxSub');
         if (t) t.textContent = Math.round(d.current.temperature_2m) + '°C in New York';
         if (sub) sub.textContent = 'H ' + Math.round(d.daily.temperature_2m_max[0]) + '° · L ' + Math.round(d.daily.temperature_2m_min[0]) + '° · live';
       }).catch(function(){ var t = document.getElementById('wWx'); if (t) t.textContent = 'Offline'; });
-    fetch('https://api.github.com/users/amlakbekaluachule/repos?per_page=100')
-      .then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('gh')); })
+    apiJson('https://api.github.com/users/amlakbekaluachule/repos?per_page=100')
       .then(function(repos){
         var stars = repos.reduce(function(a, r){ return a + r.stargazers_count; }, 0);
         var t = document.getElementById('wGh'), sub = document.getElementById('wGhSub');
