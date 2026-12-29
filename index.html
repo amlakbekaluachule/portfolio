@@ -1232,6 +1232,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
         var files = FS[cwd].files;
         if (files[f]) print(files[f]);
         else if (files[f + '.txt']) print(files[f + '.txt']);
+        else if (FS[cwd].dirs.indexOf(f) > -1) print('cat: ' + f + ': is a directory');
         else print('cat: no such file: ' + f);
         return;
       }
@@ -1241,6 +1242,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
         return;
       }
       if (cmd === 'github') { window.open('https://github.com/amlakbekaluachule', '_blank', 'noopener'); print('Opening GitHub…'); return; }
+      if (cmd === 'open') { print('usage: open <app> — for example: open raftlab'); return; }
       if (cmd.indexOf('open ') === 0) {
         var target = cmd.slice(5).replace(/\s+/g, '');
         var match = Object.keys(APPS).filter(function(k){ return k === target; })[0];
@@ -1683,7 +1685,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       if (midi) { e.preventDefault(); play(midi, keyEls[midi]); }
     }
     document.addEventListener('keydown', onKey);
-    window.__stops['synth'] = function(){ document.removeEventListener('keydown', onKey); };
+    window.__stops['synth'] = function(){ document.removeEventListener('keydown', onKey); if (actx && actx.close) actx.close(); };
   }
 
   /* -------- Weather: live data from Open-Meteo (no key needed) -------- */
