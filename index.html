@@ -117,6 +117,9 @@ html[data-theme="dark"] .os-dock{background:rgba(30,30,32,.66);border-color:rgba
 .os-nn-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .os-nn-controls button{border:1px solid var(--hairline);background:var(--surface);color:var(--text);border-radius:980px;padding:6px 14px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
 .os-nn-controls span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.os-desktop.anim .os-win{transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}
+#osSaver{position:absolute;inset:0;z-index:90;display:none;background:#05070d}
+#osSaver.on{display:block}
 @keyframes winIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
 .os-win{animation:winIn .18s ease}
 /* Clock popover */
@@ -155,6 +158,30 @@ html[data-theme="dark"] .os-dock{background:rgba(30,30,32,.66);border-color:rgba
 .gh-repo a{font-weight:600}
 .gh-repo .lang{color:var(--muted);font-size:12px}
 .gh-repo .meta{margin-left:auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note-wrap{display:flex;flex-direction:column;height:calc(100% - 40px)}
+#noteArea{flex:1;width:100%;border:1px solid var(--hairline);border-radius:10px;background:var(--bg-alt);color:var(--text);font:inherit;font-size:14px;line-height:1.6;padding:12px;resize:none;box-sizing:border-box;min-height:220px}
+.note-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+.calc-display{text-align:right;padding:2px 4px 12px}
+.calc-display .expr{font-size:12.5px;color:var(--muted);min-height:16px;font-variant-numeric:tabular-nums}
+.calc-display .val{font-size:38px;font-weight:600;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow:hidden}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc-grid button{border:1px solid var(--hairline);background:var(--bg-alt);color:var(--text);border-radius:12px;padding:13px 0;font-size:17px;font-weight:600;cursor:pointer;font-family:inherit}
+.calc-grid button.op{background:var(--accent);color:#fff;border-color:transparent}
+.calc-grid button.fn{background:var(--surface);color:var(--muted)}
+.calc-grid button.wide{grid-column:span 2}
+.piano{position:relative;display:flex;height:160px;margin-top:10px;user-select:none;-webkit-user-select:none}
+.piano .wk{flex:1;background:#fff;border:1px solid #c7c7cc;border-radius:0 0 6px 6px;cursor:pointer;padding:0}
+.piano .wk.on{background:#dbeafe}
+.piano .bk{position:absolute;top:0;width:7.5%;height:96px;background:#1d1d1f;border:1px solid #000;border-radius:0 0 5px 5px;cursor:pointer;z-index:2;padding:0}
+.piano .bk.on{background:#0a84ff}
+.synth-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+.synth-row select{font:inherit}
+.wx-big{font-size:44px;font-weight:700;color:var(--text);letter-spacing:-.03em;line-height:1.05}
+.wx-day{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--hairline);font-size:13.5px;color:var(--text)}
+.wx-day span{color:var(--muted)}
+.wx-toggle{display:flex;gap:8px;margin-bottom:8px}
+.wx-toggle button{border:1px solid var(--hairline);background:var(--surface);color:var(--text);border-radius:980px;padding:5px 13px;font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit}
+.wx-toggle button.on{background:var(--accent);color:#fff;border-color:transparent}
 @media(max-width:720px){.os-screen{height:600px}.os-icon{width:78px}.os-icon .ic{width:44px;height:44px;font-size:20px}}
 
 /* Hero */
@@ -692,6 +719,15 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     {label:'Open Source', hint:'Section', target:'#opensource'},
     {label:'Skills', hint:'Section', target:'#skills'},
     {label:'Contact', hint:'Section', target:'#contact'},
+    {label:'Activity Monitor', hint:'BekaluOS app', app:'monitor'},
+    {label:'GitHub Live', hint:'BekaluOS app', app:'github'},
+    {label:'Snake', hint:'BekaluOS app', app:'snake'},
+    {label:'Terminal', hint:'BekaluOS app', app:'terminal'},
+    {label:'NN Playground', hint:'BekaluOS app', app:'playground'},
+    {label:'Notes', hint:'BekaluOS app', app:'notes'},
+    {label:'Calculator', hint:'BekaluOS app', app:'calc'},
+    {label:'Synth', hint:'BekaluOS app', app:'synth'},
+    {label:'Weather', hint:'BekaluOS app', app:'weather'},
     {label:'GitHub profile', hint:'External', target:'https://github.com/amlakbekaluachule'},
     {label:'LinkedIn', hint:'External', target:'https://www.linkedin.com/in/amlakbekaluachule'}
   ];
@@ -714,6 +750,12 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
   function palGo(d){
     palClose();
     if (!d) return;
+    if (d.app && window.BekaluOS) {
+      var osEl = document.getElementById('top');
+      if (osEl) osEl.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'center'});
+      window.BekaluOS.open(d.app);
+      return;
+    }
     if (d.target.charAt(0) === '#') {
       var el = document.querySelector(d.target);
       if (el) el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'center'});
@@ -862,6 +904,10 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     monitor: { name: 'Activity Monitor', icon: 'Am', color: '#ff453a', w: 520, h: 520 },
     github: { name: 'GitHub Live', icon: 'Gh', color: '#24292f', w: 540, h: 480 },
     snake: { name: 'Snake', icon: 'Sn', color: '#ffd60a', w: 380, h: 520 },
+    notes: { name: 'Notes', icon: 'No', color: '#eab308', w: 420, h: 440 },
+    calc: { name: 'Calculator', icon: 'Ca', color: '#48484a', w: 320, h: 470 },
+    synth: { name: 'Synth', icon: 'Sy', color: '#a259ff', w: 560, h: 400 },
+    weather: { name: 'Weather', icon: 'We', color: '#32ade6', w: 460, h: 500 },
     demo: { name: 'Live Demo', icon: '▶', color: '#0a84ff', w: 700, h: 500 }
   };
   var INFO = {
@@ -882,6 +928,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       activeAppLabel = document.getElementById('osActiveApp');
   if (!screen) return;
   var zTop = 10, openWins = {}, cascade = 0, focusedId = null;
+  window.BekaluOS = { open: function(id){ openApp(id); } };
   window.__stops = {};
 
   // Clock
@@ -898,7 +945,8 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     about: [18, 14], shockwave: [18, 118], tensorforge: [18, 222], raftlab: [18, 326],
     homologylab: [118, 14], safepay: [118, 118], intellicode: [118, 222], scholarbot: [118, 326],
     meetsync: [218, 14], playground: [218, 118], terminal: [218, 222], monitor: [218, 326],
-    snake: [318, 14], github: [318, 118]
+    snake: [318, 14], github: [318, 118], notes: [318, 222], calc: [318, 326],
+    synth: [418, 14], weather: [418, 118]
   };
   Object.keys(ICON_POS).forEach(function(id){
     var app = APPS[id];
@@ -911,7 +959,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     desktop.appendChild(b);
   });
   // Dock
-  ['about','shockwave','tensorforge','raftlab','homologylab','safepay','intellicode','scholarbot','meetsync','playground','monitor','github','snake','terminal'].forEach(function(id){
+  ['about','shockwave','tensorforge','raftlab','homologylab','safepay','intellicode','scholarbot','meetsync','playground','monitor','github','snake','notes','calc','synth','weather','terminal'].forEach(function(id){
     var app = APPS[id];
     var b = document.createElement('button');
     b.id = 'dock-' + id;
@@ -979,6 +1027,18 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
       body.classList.add('flush');
       body.innerHTML = '<div class="os-term"><div class="out"></div><div class="row"><span class="pr">➜ ~</span><input type="text" autocomplete="off" spellcheck="false" aria-label="OS terminal input"></div></div>';
       wireTerminal(body);
+    } else if (id === 'notes') {
+      body.innerHTML = '<h4>Notes</h4><div class="note-wrap"><textarea id="noteArea" aria-label="Note text" placeholder="Start typing — saved automatically on this device."></textarea><div class="note-meta"><span id="noteWords">0 words</span><span id="noteSaved">Saved</span></div></div>';
+      startNotes(body);
+    } else if (id === 'calc') {
+      body.innerHTML = '<div class="calc-display"><div class="expr" id="calcExpr"></div><div class="val" id="calcVal">0</div></div><div class="calc-grid" id="calcGrid"></div><p class="snake-score" style="margin-top:10px">Keyboard works too, while this window is focused.</p>';
+      startCalc(body, id);
+    } else if (id === 'synth') {
+      body.innerHTML = '<h4>Synth</h4><p>A WebAudio piano — two full octaves. Click the keys, or play with A W S E D F T G Y H U J K O L P.</p><div class="piano" id="pianoKeys"></div><div class="synth-row"><label>Waveform <select id="synthWave"><option value="triangle">Triangle</option><option value="sine">Sine</option><option value="square">Square</option><option value="sawtooth">Sawtooth</option></select></label><label>Volume <input type="range" id="synthVol" min="0" max="100" value="50"></label><span id="synthNote">Last note: —</span></div>';
+      startSynth(body);
+    } else if (id === 'weather') {
+      body.innerHTML = '<h4>Weather</h4><div class="wx-toggle"><button data-city="nyc" class="on" type="button">New York</button><button data-city="addis" type="button">Addis Ababa</button></div><div id="wxBody"><p>Loading live weather…</p></div>';
+      startWeather(body);
     } else if (id === 'monitor') {
       body.innerHTML = '<h4>Activity Monitor</h4><p>Live load, modelled from what this desktop is actually doing — every open window is a process, and training the neural net really does spike the CPU.</p><div id="monCharts"></div><table class="mon-table"><thead><tr><th>Process</th><th class="r">% CPU</th><th class="r">Memory</th></tr></thead><tbody id="monProcs"></tbody></table><p class="snake-score" id="monUp"></p>';
       startMonitor(body, id);
@@ -1003,19 +1063,40 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     // Window controls
     win.querySelector('.close').addEventListener('click', function(){ closeWin(key); });
     win.querySelector('.min').addEventListener('click', function(){ win.style.display = 'none'; saveLayout(); });
-    win.querySelector('.max').addEventListener('click', function(){
+    function toggleMax(){
       var rec = openWins[key];
       if (rec.prev) { win.style.cssText = rec.prev; rec.prev = null; }
       else { rec.prev = win.style.cssText; win.style.cssText = 'left:6px;top:6px;width:' + (deskW - 12) + 'px;height:' + (deskH - 12) + 'px;z-index:' + (++zTop); }
-    });
-    win.addEventListener('mousedown', function(){ focusWin(key); });
+      saveLayout();
+    }
+    win.querySelector('.max').addEventListener('click', toggleMax);
+    win.addEventListener('mousedown', function(){ if (exposeOn) restoreExpose(); focusWin(key); });
     // Drag
     var bar = win.querySelector('.os-titlebar');
+    bar.addEventListener('dblclick', function(e){ if (!e.target.classList.contains('tl')) toggleMax(); });
     bar.addEventListener('pointerdown', function(e){
       if (e.target.classList.contains('tl')) return;
       var sx = e.clientX - win.offsetLeft, sy = e.clientY - win.offsetTop;
       function mv(ev){ win.style.left = Math.max(-win.clientWidth + 90, Math.min(deskW - 60, ev.clientX - sx)) + 'px'; win.style.top = Math.max(0, Math.min(deskH - 40, ev.clientY - sy)) + 'px'; }
-      function up(){ window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); saveLayout(); }
+      function up(ev){
+        window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
+        // Snap: drag to the top edge maximizes; to a side edge, half-screen.
+        var rect = desktop.getBoundingClientRect();
+        var px = (ev && ev.clientX != null) ? ev.clientX - rect.left : -1;
+        var py = (ev && ev.clientY != null) ? ev.clientY - rect.top : -1;
+        var rec = openWins[key];
+        if (rec && py >= 0 && py <= 6) {
+          if (!rec.prev) rec.prev = win.style.cssText;
+          win.style.cssText = 'left:6px;top:6px;width:' + (deskW - 12) + 'px;height:' + (deskH - 12) + 'px;z-index:' + (++zTop);
+        } else if (rec && px >= 0 && px <= 6) {
+          if (!rec.prev) rec.prev = win.style.cssText;
+          win.style.cssText = 'left:6px;top:6px;width:' + Math.floor(deskW / 2 - 9) + 'px;height:' + (deskH - 12) + 'px;z-index:' + (++zTop);
+        } else if (rec && px >= deskW - 6) {
+          if (!rec.prev) rec.prev = win.style.cssText;
+          win.style.cssText = 'left:' + (Math.floor(deskW / 2) + 3) + 'px;top:6px;width:' + Math.floor(deskW / 2 - 9) + 'px;height:' + (deskH - 12) + 'px;z-index:' + (++zTop);
+        }
+        saveLayout();
+      }
       window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
     });
     // Resize
@@ -1380,6 +1461,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     item('Activity Monitor', function(){ openApp('monitor'); });
     item('GitHub Live', function(){ openApp('github'); });
     item('Play Snake', function(){ openApp('snake'); });
+    item('Start Screensaver', function(){ if (window.__saverStart) window.__saverStart(); });
     item('Reset Desktop Layout', function(){ try { localStorage.removeItem('bekaluos-layout'); } catch(e) {} Object.keys(openWins).forEach(function(k){ closeWin(k); }); openApp('about'); });
     desktop.addEventListener('contextmenu', function(e){
       if (e.target !== desktop) return;
@@ -1392,6 +1474,294 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
     });
     document.addEventListener('click', function(e){ if (!menu.contains(e.target)) hide(); });
   })();
+
+  /* -------- Notes: a persistent notepad -------- */
+  function startNotes(body){
+    var area = body.querySelector('#noteArea'), words = body.querySelector('#noteWords'), saved = body.querySelector('#noteSaved');
+    var DEFAULT = 'Welcome — this notepad saves automatically to your browser. Jot something down; it will still be here when you come back.';
+    var initial = null;
+    try { initial = localStorage.getItem('bekaluos-note'); } catch(e) {}
+    area.value = initial != null ? initial : DEFAULT;
+    function meta(){
+      var n = area.value.trim() ? area.value.trim().split(/\s+/).length : 0;
+      words.textContent = n + (n === 1 ? ' word' : ' words');
+    }
+    var timer = null;
+    area.addEventListener('input', function(){
+      meta(); saved.textContent = 'Saving…';
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function(){
+        try { localStorage.setItem('bekaluos-note', area.value); saved.textContent = 'Saved'; }
+        catch(e) { saved.textContent = 'Could not save'; }
+      }, 350);
+    });
+    meta();
+  }
+
+  /* -------- Calculator -------- */
+  function startCalc(body, id){
+    var valEl = body.querySelector('#calcVal'), exprEl = body.querySelector('#calcExpr'), grid = body.querySelector('#calcGrid');
+    var cur = '0', prev = null, op = null, fresh = true;
+    function fmt(x){ return String(parseFloat(x.toPrecision(12))); }
+    function show(){ valEl.textContent = cur; exprEl.textContent = (prev !== null && op) ? prev + ' ' + op : ''; }
+    function clearAll(){ cur = '0'; prev = null; op = null; fresh = true; show(); }
+    function compute(){
+      var a = parseFloat(prev), b = parseFloat(cur), r;
+      if (op === '+') r = a + b; else if (op === '−') r = a - b;
+      else if (op === '×') r = a * b; else r = (b === 0 ? NaN : a / b);
+      return r;
+    }
+    function digit(d){
+      if (cur === 'Error' || fresh) { cur = d; fresh = false; }
+      else if (cur.replace(/[-.]/g, '').length < 12) cur = (cur === '0' ? d : cur + d);
+      show();
+    }
+    function dot(){
+      if (cur === 'Error' || fresh) { cur = '0.'; fresh = false; }
+      else if (cur.indexOf('.') === -1) cur += '.';
+      show();
+    }
+    function setOp(o){
+      if (cur === 'Error') return;
+      if (op && prev !== null && !fresh) {
+        var r = compute();
+        if (typeof r !== 'number' || isNaN(r)) { cur = 'Error'; prev = null; op = null; fresh = true; show(); return; }
+        prev = fmt(r); cur = prev;
+      } else { prev = cur; }
+      op = o; fresh = true; show();
+    }
+    function equals(){
+      if (!op || prev === null) return;
+      var r = compute();
+      exprEl.textContent = prev + ' ' + op + ' ' + cur + ' =';
+      cur = (typeof r !== 'number' || isNaN(r)) ? 'Error' : fmt(r);
+      prev = null; op = null; fresh = true;
+      valEl.textContent = cur;
+    }
+    function negate(){ if (cur !== 'Error' && cur !== '0') cur = cur.charAt(0) === '-' ? cur.slice(1) : '-' + cur; show(); }
+    function percent(){ if (cur !== 'Error') { cur = fmt(parseFloat(cur) / 100); fresh = false; } show(); }
+    function back(){
+      if (fresh || cur === 'Error') return;
+      cur = cur.length > 1 ? cur.slice(0, -1) : '0';
+      show();
+    }
+    var KEYS = [
+      ['C', clearAll, 'fn'], ['±', negate, 'fn'], ['%', percent, 'fn'], ['÷', function(){ setOp('÷'); }, 'op'],
+      ['7', function(){ digit('7'); }, ''], ['8', function(){ digit('8'); }, ''], ['9', function(){ digit('9'); }, ''], ['×', function(){ setOp('×'); }, 'op'],
+      ['4', function(){ digit('4'); }, ''], ['5', function(){ digit('5'); }, ''], ['6', function(){ digit('6'); }, ''], ['−', function(){ setOp('−'); }, 'op'],
+      ['1', function(){ digit('1'); }, ''], ['2', function(){ digit('2'); }, ''], ['3', function(){ digit('3'); }, ''], ['+', function(){ setOp('+'); }, 'op'],
+      ['0', function(){ digit('0'); }, 'wide'], ['.', dot, ''], ['=', equals, 'op']
+    ];
+    KEYS.forEach(function(k){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = k[0];
+      if (k[2]) b.className = k[2];
+      b.addEventListener('click', k[1]);
+      grid.appendChild(b);
+    });
+    function onKey(e){
+      if (focusedId !== id || !openWins[id]) return;
+      var k = e.key;
+      if (/^[0-9]$/.test(k)) { e.preventDefault(); digit(k); }
+      else if (k === '.') { e.preventDefault(); dot(); }
+      else if (k === '+') { e.preventDefault(); setOp('+'); }
+      else if (k === '-') { e.preventDefault(); setOp('−'); }
+      else if (k === '*') { e.preventDefault(); setOp('×'); }
+      else if (k === '/') { e.preventDefault(); setOp('÷'); }
+      else if (k === 'Enter' || k === '=') { e.preventDefault(); equals(); }
+      else if (k === 'Escape') { e.preventDefault(); clearAll(); }
+      else if (k === 'Backspace') { e.preventDefault(); back(); }
+      else if (k === '%') { e.preventDefault(); percent(); }
+    }
+    document.addEventListener('keydown', onKey);
+    window.__stops[id] = function(){ document.removeEventListener('keydown', onKey); };
+    show();
+  }
+
+  /* -------- Synth: a WebAudio piano -------- */
+  function startSynth(body){
+    var host = body.querySelector('#pianoKeys'), noteEl = body.querySelector('#synthNote');
+    var waveSel = body.querySelector('#synthWave'), volEl = body.querySelector('#synthVol');
+    var NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { noteEl.textContent = 'WebAudio is not available in this browser.'; return; }
+    var actx = null;
+    function ensureCtx(){ if (!actx) actx = new AC(); if (actx.resume) actx.resume(); return actx; }
+    function noteName(m){ return NAMES[m % 12] + (Math.floor(m / 12) - 1); }
+    function play(midi, el){
+      var ctx = ensureCtx();
+      var freq = 440 * Math.pow(2, (midi - 69) / 12);
+      var osc = ctx.createOscillator(), gain = ctx.createGain();
+      var vol = (parseInt(volEl.value, 10) || 50) / 100 * 0.6;
+      var t = ctx.currentTime;
+      osc.type = waveSel.value; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(vol, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0008, t + 1.1);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 1.15);
+      noteEl.textContent = 'Last note: ' + noteName(midi) + ' · ' + freq.toFixed(1) + ' Hz';
+      if (el) { el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); }, 160); }
+    }
+    var keyEls = {};
+    var whiteIdx = 0, WHITE_W = 100 / 14;
+    for (var m = 60; m <= 83; m++) {
+      (function(midi){
+        var isBlack = NAMES[midi % 12].indexOf('#') > -1;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', noteName(midi));
+        if (isBlack) {
+          b.className = 'bk';
+          b.style.left = ((whiteIdx * WHITE_W) - WHITE_W * 0.26) + '%';
+          b.style.width = (WHITE_W * 0.52) + '%';
+        } else {
+          b.className = 'wk';
+          whiteIdx++;
+        }
+        b.addEventListener('pointerdown', function(e){ e.preventDefault(); play(midi, b); });
+        host.appendChild(b);
+        keyEls[midi] = b;
+      })(m);
+    }
+    var KEYMAP = { a: 60, w: 61, s: 62, e: 63, d: 64, f: 65, t: 66, g: 67, y: 68, h: 69, u: 70, j: 71, k: 72, o: 73, l: 74, p: 75 };
+    function onKey(e){
+      if (focusedId !== 'synth' || !openWins['synth']) return;
+      var midi = KEYMAP[e.key.toLowerCase()];
+      if (midi) { e.preventDefault(); play(midi, keyEls[midi]); }
+    }
+    document.addEventListener('keydown', onKey);
+    window.__stops['synth'] = function(){ document.removeEventListener('keydown', onKey); };
+  }
+
+  /* -------- Weather: live data from Open-Meteo (no key needed) -------- */
+  function startWeather(body){
+    var host = body.querySelector('#wxBody');
+    var CITIES = {
+      nyc: { name: 'New York', sub: 'Columbia University · New York City', lat: 40.8075, lon: -73.9626 },
+      addis: { name: 'Addis Ababa', sub: 'Ethiopia', lat: 9.0054, lon: 38.7636 }
+    };
+    var WMO = { 0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast', 45: 'Fog', 48: 'Fog', 51: 'Light drizzle', 53: 'Drizzle', 55: 'Drizzle', 56: 'Freezing drizzle', 57: 'Freezing drizzle', 61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 66: 'Freezing rain', 67: 'Freezing rain', 71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 77: 'Snow grains', 80: 'Light showers', 81: 'Showers', 82: 'Violent showers', 85: 'Snow showers', 86: 'Snow showers', 95: 'Thunderstorm', 96: 'Thunderstorm + hail', 99: 'Thunderstorm + hail' };
+    function render(key){
+      var c = CITIES[key];
+      host.innerHTML = '<p>Loading live weather for ' + c.name + '…</p>';
+      var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon +
+        '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=auto';
+      fetch(url).then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('wx')); }).then(function(d){
+        var cur = d.current;
+        var days = d.daily.time.map(function(t, i){
+          var day = new Date(t + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' });
+          return '<div class="wx-day"><b>' + day + '</b><span>' + (WMO[d.daily.weather_code[i]] || '') + '</span><span>' + Math.round(d.daily.temperature_2m_min[i]) + '° – ' + Math.round(d.daily.temperature_2m_max[i]) + '°</span></div>';
+        }).join('');
+        host.innerHTML = '<p style="font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase">' + c.sub + '</p>' +
+          '<div class="wx-big">' + Math.round(cur.temperature_2m) + '°</div>' +
+          '<p>' + (WMO[cur.weather_code] || '') + ' · Feels like ' + Math.round(cur.apparent_temperature) + '° · Humidity ' + cur.relative_humidity_2m + '% · Wind ' + Math.round(cur.wind_speed_10m) + ' km/h</p>' +
+          '<div class="wx-days">' + days + '</div>' +
+          '<p style="margin-top:8px;font-size:12px">Live from Open-Meteo, fetched just now. Temperatures in °C.</p>';
+      }).catch(function(){
+        host.innerHTML = '<p>Could not reach the weather service (offline or blocked). Try again in a moment.</p>';
+      });
+    }
+    body.querySelectorAll('[data-city]').forEach(function(b){
+      b.addEventListener('click', function(){
+        body.querySelectorAll('[data-city]').forEach(function(x){ x.classList.remove('on'); });
+        b.classList.add('on');
+        render(b.getAttribute('data-city'));
+      });
+    });
+    render('nyc');
+  }
+
+  /* -------- Screensaver: starfield + clock after 150s idle -------- */
+  (function(){
+    var cv = document.createElement('canvas');
+    cv.id = 'osSaver';
+    screen.appendChild(cv);
+    var ctx = cv.getContext('2d');
+    var stars = [], raf = null, on = false, idleTimer = null, visible = false;
+    function makeStars(){
+      stars = [];
+      for (var i = 0; i < 140; i++) stars.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + 0.3, p: Math.random() * 6.28 });
+    }
+    function draw(t){
+      if (!on) return;
+      ctx.fillStyle = '#05070d'; ctx.fillRect(0, 0, cv.width, cv.height);
+      stars.forEach(function(st){
+        var a = 0.35 + 0.65 * Math.abs(Math.sin(t / 1400 + st.p));
+        ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(st.x * cv.width, st.y * cv.height, st.r, 0, 6.29); ctx.fill();
+      });
+      var d = new Date();
+      ctx.fillStyle = '#f5f5f7'; ctx.font = '700 54px -apple-system, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }), cv.width / 2, cv.height / 2);
+      ctx.font = '400 15px -apple-system, sans-serif'; ctx.fillStyle = 'rgba(245,245,247,.65)';
+      ctx.fillText(d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + ' · BekaluOS', cv.width / 2, cv.height / 2 + 30);
+      raf = requestAnimationFrame(draw);
+    }
+    function start(){
+      if (on) return;
+      cv.width = screen.clientWidth; cv.height = screen.clientHeight;
+      makeStars(); on = true; cv.classList.add('on');
+      raf = requestAnimationFrame(draw);
+    }
+    function stop(){
+      if (!on) return;
+      on = false; cv.classList.remove('on');
+      if (raf) cancelAnimationFrame(raf);
+      arm();
+    }
+    function arm(){
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(function(){ if (visible && !document.hidden) start(); }, 150000);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }, { threshold: 0.4 }).observe(screen);
+    } else { visible = true; }
+    ['pointermove', 'keydown', 'pointerdown'].forEach(function(ev){
+      document.addEventListener(ev, function(){ if (on) stop(); else arm(); }, { passive: true });
+    });
+    window.__saverStart = start;
+    arm();
+  })();
+
+  /* -------- Mission Control: exposé all windows -------- */
+  var exposeOn = false, exposeSaved = null;
+  function restoreExpose(){
+    if (!exposeSaved) return;
+    Object.keys(exposeSaved).forEach(function(k){
+      if (openWins[k]) { openWins[k].el.style.cssText = exposeSaved[k]; delete openWins[k].el.dataset.expose; }
+    });
+    exposeSaved = null; exposeOn = false;
+    setTimeout(function(){ desktop.classList.remove('anim'); }, 280);
+  }
+  function toggleExpose(){
+    if (exposeOn) { restoreExpose(); return; }
+    var keys = Object.keys(openWins).filter(function(k){ return openWins[k].el.style.display !== 'none'; });
+    if (!keys.length) return;
+    exposeSaved = {};
+    desktop.classList.add('anim');
+    var cols = Math.ceil(Math.sqrt(keys.length)), rows = Math.ceil(keys.length / cols);
+    var cw = desktop.clientWidth / cols, ch = desktop.clientHeight / rows;
+    keys.forEach(function(k, i){
+      var el = openWins[k].el;
+      exposeSaved[k] = el.style.cssText;
+      var col = i % cols, row = Math.floor(i / cols);
+      el.style.cssText = 'left:' + (col * cw + 10) + 'px;top:' + (row * ch + 10) + 'px;width:' + (cw - 20) + 'px;height:' + (ch - 20) + 'px;z-index:' + (50 + i);
+      el.dataset.expose = '1';
+    });
+    exposeOn = true;
+  }
+  (function(){
+    var mb = screen.querySelector('.os-menubar');
+    var btn = document.createElement('span');
+    btn.className = 'os-item'; btn.id = 'osExposeBtn'; btn.textContent = 'Mission Control';
+    btn.style.cursor = 'pointer';
+    btn.addEventListener('click', function(){ toggleExpose(); });
+    mb.appendChild(btn);
+  })();
+  desktop.addEventListener('click', function(e){ if (e.target === desktop && exposeOn) restoreExpose(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && exposeOn) restoreExpose(); });
 
   /* -------- NN Playground: a real MLP learning a spiral, live -------- */
   function startNN(body){
