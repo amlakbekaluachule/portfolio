@@ -1262,7 +1262,7 @@ footer{border-top:1px solid var(--hairline);padding:28px 0 40px;color:var(--mute
         e.preventDefault();
         var word = input.value.trim().toLowerCase();
         if (!word || /\s/.test(word)) return;
-        var pool = Object.keys(REPLIES).concat(Object.keys(APPS), Object.keys(FS[cwd].files), FS[cwd].dirs);
+        var pool = Object.keys(REPLIES).concat(Object.keys(APPS), Object.keys(FS[cwd].files), FS[cwd].dirs).filter(function(c, i, a){ return a.indexOf(c) === i; });
         var matches = pool.filter(function(c){ return c.indexOf(word) === 0 && c !== word; });
         if (matches.length === 1) input.value = matches[0];
         else if (matches.length > 1) print(matches.join('   '));
